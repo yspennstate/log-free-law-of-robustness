@@ -1,0 +1,751 @@
+{
+  "labels": {
+    "eq:PT": [
+      "8",
+      "12",
+      "equation.8"
+    ],
+    "eq:net": [
+      "1",
+      "3",
+      "equation.1"
+    ],
+    "lem:cap": [
+      "5.1",
+      "7",
+      "lemma.5.1"
+    ],
+    "lem:frame": [
+      "5.2",
+      "8",
+      "lemma.5.2"
+    ],
+    "lem:l1": [
+      "3.2",
+      "6",
+      "lemma.3.2"
+    ],
+    "lem:noise": [
+      "3.1",
+      "5",
+      "lemma.3.1"
+    ],
+    "lem:random": [
+      "7.1",
+      "14",
+      "lemma.7.1"
+    ],
+    "lem:rigidity": [
+      "4.1",
+      "6",
+      "lemma.4.1"
+    ],
+    "lem:shells": [
+      "5.3",
+      "9",
+      "lemma.5.3"
+    ],
+    "nd:CB": [
+      "2.2",
+      "4",
+      "section*.23"
+    ],
+    "nd:CKl": [
+      "7",
+      "13",
+      "section*.80"
+    ],
+    "nd:FcB": [
+      "6",
+      "11",
+      "section*.69"
+    ],
+    "nd:IT": [
+      "5",
+      "8",
+      "section*.47"
+    ],
+    "nd:MjT": [
+      "6",
+      "10",
+      "section*.62"
+    ],
+    "nd:Nm": [
+      "9.1",
+      "16",
+      "section*.102"
+    ],
+    "nd:Pn": [
+      "2.1",
+      "3",
+      "section*.12"
+    ],
+    "nd:Qj": [
+      "6",
+      "11",
+      "section*.65"
+    ],
+    "nd:Tstar": [
+      "5",
+      "9",
+      "section*.55"
+    ],
+    "nd:V": [
+      "6",
+      "10",
+      "section*.61"
+    ],
+    "nd:W": [
+      "3",
+      "5",
+      "section*.30"
+    ],
+    "nd:agr": [
+      "1.2",
+      "2",
+      "section*.2"
+    ],
+    "nd:alpha": [
+      "8",
+      "15",
+      "section*.96"
+    ],
+    "nd:beta": [
+      "5",
+      "7",
+      "section*.37"
+    ],
+    "nd:bracket": [
+      "2.1",
+      "3",
+      "section*.5"
+    ],
+    "nd:const": [
+      "2.1",
+      "3",
+      "section*.21"
+    ],
+    "nd:d": [
+      "2.1",
+      "3",
+      "section*.3"
+    ],
+    "nd:data": [
+      "2.1",
+      "3",
+      "section*.6"
+    ],
+    "nd:dyadic": [
+      "2.1",
+      "3",
+      "section*.20"
+    ],
+    "nd:eps": [
+      "2.1",
+      "3",
+      "section*.10"
+    ],
+    "nd:eta": [
+      "2.1",
+      "3",
+      "section*.7"
+    ],
+    "nd:fits": [
+      "2.1",
+      "3",
+      "section*.13"
+    ],
+    "nd:flat": [
+      "4.1",
+      "6",
+      "section*.33"
+    ],
+    "nd:gamma": [
+      "6",
+      "10",
+      "section*.58"
+    ],
+    "nd:genpos": [
+      "2.2",
+      "3",
+      "section*.22"
+    ],
+    "nd:gram": [
+      "2.1",
+      "3",
+      "section*.19"
+    ],
+    "nd:hbar": [
+      "8",
+      "14",
+      "section*.88"
+    ],
+    "nd:he": [
+      "8",
+      "15",
+      "section*.93"
+    ],
+    "nd:hjT": [
+      "7",
+      "12",
+      "section*.76"
+    ],
+    "nd:lip": [
+      "2.1",
+      "3",
+      "section*.14"
+    ],
+    "nd:proj": [
+      "8",
+      "15",
+      "section*.91"
+    ],
+    "nd:psi": [
+      "1.1",
+      "1",
+      "section*.1"
+    ],
+    "nd:relu": [
+      "2.1",
+      "3",
+      "section*.15"
+    ],
+    "nd:s": [
+      "2.1",
+      "3",
+      "section*.17"
+    ],
+    "nd:sphere": [
+      "2.1",
+      "3",
+      "section*.4"
+    ],
+    "nd:theta": [
+      "4",
+      "7",
+      "section*.35"
+    ],
+    "nd:vprime": [
+      "4",
+      "7",
+      "section*.36"
+    ],
+    "sec:A": [
+      "4",
+      "6",
+      "section.4"
+    ],
+    "sec:B": [
+      "6",
+      "9",
+      "section.6"
+    ],
+    "sec:C": [
+      "7",
+      "12",
+      "section.7"
+    ],
+    "sec:D": [
+      "8",
+      "14",
+      "section.8"
+    ],
+    "sec:data": [
+      "5",
+      "7",
+      "section.5"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:noise": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:open": [
+      "9",
+      "16",
+      "section.9"
+    ],
+    "sec:results": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "thm:A": [
+      "A",
+      "3",
+      "maintheorem.1"
+    ],
+    "thm:B": [
+      "B",
+      "4",
+      "maintheorem.2"
+    ],
+    "thm:C": [
+      "C",
+      "4",
+      "maintheorem.3"
+    ],
+    "thm:D": [
+      "D",
+      "5",
+      "maintheorem.4"
+    ]
+  },
+  "pdf": "5fdb2833f4f629fc61ae6f8c890c9864ca77c95a87f30344d29efb27a0c53587",
+  "review": {
+    "items": {
+      "64:A@sec:results": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "64:U@sec:B": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "64:U@sec:data": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "64:\\barf@sec:noise": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "66:\\zeta_\\perp@sec:B": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 38
+      },
+      "70:G_J^{-1}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:I": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:L^2": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:O": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:S": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:T^2": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:T_1^2": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\Gamma": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\Lip_\\Sd": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\Pi_{x_0}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\R": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\beta^{-1/2}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\eps^{-2}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\he_{2k}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\lambda^{-1}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\lambda^{-3/2}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\lambda^{3/2}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\lambda_\\max": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\mathbbN_0^d": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\mathrm{span}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\mathsfb^2": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\mu_j": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\one": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\operatorname{esssup}_{|r|\\leT/\\sqrtd}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\pi": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\rho^{2k}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\theta_j": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\tildeg": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:\\tildeu": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:a_j^2": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:a_k": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:b^2": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:d^A": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:d^k": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:d^{3/2}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:d_0": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:e^{-\\varsigma}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:e^{-cd}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:e^{-d\\lambda/32}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:e^{-dt^2/2}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:e^{-d}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:e^{-n\\eps^2/512}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:e^{1-T^2/(8K_0)}": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:e_0": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:g": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:g'": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:g_j'": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:h^2": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:i": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:l": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:n^2": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:r^2": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:r_j": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:t^2": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:t_J^\\mathsfT": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:t_j^2": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:t_k": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:target-row-12@nd:relu": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 12
+      },
+      "70:target-row-13@nd:s": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 13
+      },
+      "70:target-row-14@eq:net": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 14
+      },
+      "70:target-row-15@nd:gram": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 15
+      },
+      "70:target-row-17@nd:const": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 17
+      },
+      "70:target-row-21@thm:B": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 21
+      },
+      "70:target-row-22@thm:C": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 22
+      },
+      "70:target-row-23@thm:D": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 23
+      },
+      "70:target-row-26@lem:l1": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 26
+      },
+      "70:target-row-27@lem:rigidity": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 27
+      },
+      "70:target-row-28@nd:flat": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 28
+      },
+      "70:target-row-29@nd:theta": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 29
+      },
+      "70:target-row-31@nd:beta": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 31
+      },
+      "70:target-row-32@lem:cap": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 32
+      },
+      "70:target-row-33@lem:frame": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 33
+      },
+      "70:target-row-34@nd:IT": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 34
+      },
+      "70:target-row-35@lem:shells": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 35
+      },
+      "70:target-row-36@nd:Tstar": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 36
+      },
+      "70:target-row-37@nd:gamma": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 37
+      },
+      "70:target-row-39@nd:MjT": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 39
+      },
+      "70:target-row-40@nd:Qj": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 40
+      },
+      "70:target-row-43@nd:hjT": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 43
+      },
+      "70:target-row-44@nd:CKl": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 44
+      },
+      "70:target-row-45@lem:random": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 45
+      },
+      "70:target-row-46@nd:hbar": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 46
+      },
+      "70:target-row-48@nd:he": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 48
+      },
+      "70:target-row-49@nd:alpha": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 49
+      },
+      "70:target-row-6@nd:data": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 6
+      },
+      "70:target-row-7@nd:eta": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 7
+      },
+      "70:target-row-8@nd:eps": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 8
+      },
+      "70:u_0": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:u_j": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:w": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:w'": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:w_1": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:w_J": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:w_k": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:w_l": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:w_p": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:x": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:x'": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:x_1": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:x_i^\\mathsfT": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:x_n": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:y": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:y_1": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:y_n": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:z": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      },
+      "70:z_i^2": {
+        "reason": "Verified against manuscript text: variant, local variable, or notation covered by the linked passage.",
+        "row": 0
+      }
+    },
+    "source": "12a3971c4ebfc6806d10a1abb8d542bb66783df38475073590e6800484da4433"
+  },
+  "source": "12a3971c4ebfc6806d10a1abb8d542bb66783df38475073590e6800484da4433",
+  "version": "1.0"
+}

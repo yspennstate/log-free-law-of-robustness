@@ -1,0 +1,705 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[hidelinks,
+  pdftitle={The law of robustness without a logarithm for some classes of two-layer networks},
+  pdfauthor={Yitzchak Shmalo}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{question}[lemma]{Question}
+\newtheorem*{conjecture}{Conjecture (Bubeck--Li--Nagaraj)}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sd}{\mathbb{S}^{d-1}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\relu}{\operatorname{ReLU}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\inn}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Ev}{\mathcal{E}}
+\newcommand{\Gc}{\mathcal{G}}
+\newcommand{\Fc}{\mathcal{F}}
+\newcommand{\Lag}{\mathcal{L}}
+\newcommand{\he}{\mathrm{he}}
+
+\title{The law of robustness without a logarithm\\ for some classes of two-layer networks}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}.}}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bubeck, Li and Nagaraj conjectured that a two-layer network with $m$ neurons fitting $n$ generic noisy data points on the sphere $\Sd$ has Lipschitz constant at least of order $\sqrt{n/m}$, whatever the size of its weights. We prove lower bounds of the form $\Lip(f)\ge c\,\eps\sqrt{n/m}$, with no logarithmic factor, for fits $\eps$ below the noise level in four classes: ReLU networks without biases whose directions are in general position, with $m$ of order at most $d$ (for arbitrary point distributions on $\Sd$); sums of at most $d-2$ ridge functions with arbitrary Lipschitz profiles along well-conditioned directions (for uniform data with $d\ge C\lambda^{-1}\log(en/d)$); ReLU networks with arbitrary biases and $m$ of order at most $d$ whose small sets of directions are well conditioned (for uniform data with $d\ge C\lambda^{-1}\log(en/d)$); and ReLU networks without biases with nearly orthogonal directions, with $m$ up to a fixed power of $d$ (for arbitrary point distributions on $\Sd$).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The conjecture}
+Let \phantomsection\label{nd:psi}$\psi:\R\to\R$ be Lipschitz and consider the two-layer networks
+\[
+   x\longmapsto\sum_{j=1}^{m}a_j\,\psi(\inn{w_j}{x}+b_j),\qquad a_j,b_j\in\R,\ w_j\in\R^d,
+\]
+with no bound on the parameters. Bubeck, Li and Nagaraj \cite{BLN} consider \emph{generic data}: the points $x_1,\dots,x_n$ are independent and uniform on $\Sd$ (or, in a second model, Gaussian with covariance $I_d/d$) and the labels $y_1,\dots,y_n$ are independent uniform signs.
+
+\begin{conjecture}[{\cite[Conjecture~1]{BLN}}]
+For generic data, with high probability, every network of width $m$ with $f(x_i)=y_i$ for all $i$ satisfies
+\[
+   \Lip_{\Sd}(f)\ge c\sqrt{n/m}.
+\]
+\end{conjecture}
+
+The authors of \cite{BLN} expect the same bound when $f$ only fits the data approximately. The conjecture says that a network which is both accurate and Lipschitz needs about one neuron per data point.
+
+\subsection{What was known}
+In \cite{BLN} the inequality is proved with the Lipschitz constant replaced by a bound through the Euclidean norm of the outer weights and the operator norm of the inner weights, for networks without biases \cite[Theorem~3]{BLN}; the bound $c\sqrt{d/m}$ is proved for exact fits by functions $g(Px)$ with $g$ differentiable and $P$ of rank $m$ when $n\ge d$ \cite[Theorem~4]{BLN}; and there are results for polynomial activations \cite[Theorems~5--7]{BLN}.
+
+Bubeck and Sellke \cite{BS} proved a universal law of robustness for function classes with a Lipschitz parametrisation by $p$ parameters of polynomially bounded size, under isoperimetry of the data: fitting below the noise level forces $\Lip(f)$ to be at least $\eps\sqrt{nd/p}$ up to logarithms. For two-layer networks $p$ is of order $md$, which gives the conjectured rate up to logarithms when the weights are polynomially bounded. See also \cite{WHZ} for data without isoperimetry, again with bounded parameters.
+
+Without any bound on the weights, \cite[Theorem~1.2]{Shm} proves that for ReLU networks and uniform data on $\Sd$, $d\ge3$, with $n\ge C\eps^{-2}\log(8/\delta)$, with probability at least $1-\delta$ every fit $\eps$ below the noise level has $\Lip(f)\ge c\,\eps\sqrt{n/(m\log(Cmnd/\eps))}$; the statement there covers all continuous piecewise-linear activations, and Gaussian data in high dimension. A basic step there is the weighted kink bound $|a_j|\sqrt{1-t_j^2}\le 2\Lip(f)$ \cite[Lemma~3.2]{Shm}. The same paper has bounds without logarithm for exact fits at very small width in certain ranges of $(n,d)$. The companion note \cite{ShmNote} treats networks whose neurons all share one direction, for every Lipschitz activation, obtaining $c\,\eps\min\{\sqrt n,d\}$ \cite[Theorem~4.4]{ShmNote}, and isolates an open multiplier estimate that would remove the logarithm in a range of widths.
+
+Agrawal \cite{Agr} states the following for points uniform on $\Sd$ and uniform signs \cite[Theorem~3]{Agr}: with high probability, every exact fit \phantomsection\label{nd:agr}$f(x)=\sum_{\ell=1}^k\varphi_\ell(\inn{w_\ell}{x})$ with Lipschitz functions $\varphi_\ell$ satisfies
+\[
+   \Lip_{\Sd}(f)\ge c\sqrt{\frac{n}{k\,\bigl(1+\min\{1,k/d\}\log(2d)\bigr)}}
+   \quad\text{and}\quad
+   \Lip_{\Sd}(f)\ge c\sqrt{\frac{\min\{n,d\}}{k}} .
+\]
+According to that note, the conjectured order therefore holds on the sphere when $k\le d/\log(2d)$ or $n\le C'd$ (the case $k\ge n/C'$ being immediate), and in general up to a factor of order $\sqrt{\log(2d)}$, for every Lipschitz activation \cite[Corollary~4]{Agr}. The note also states that for Gaussian data, with the Lipschitz constant still taken on $\Sd$, there is an activation for which wide networks fit with arbitrarily small Lipschitz constant \cite[Theorem~2]{Agr}, and that the second conjecture of \cite{BLN}, on the existence of fits attaining the rate $\sqrt{n/m}$, holds for Gaussian data \cite[Theorem~1]{Agr}. According to the same note, the case $m=d$ with $n$ of order $d^{3/2}$ is one which its bounds do not settle \cite[Section~8]{Agr}.
+
+\subsection{Overview of results}
+We give four classes of networks in which the logarithm is absent; they are stated in Section~\ref{sec:results}. Theorems~\ref{thm:A}, \ref{thm:C} and~\ref{thm:D} apply in particular to $m=d$ and $n$ of order $d^{3/2}$, under their respective conditions on the directions. All four allow noisy labels and approximate fits, and Theorems~\ref{thm:A} and~\ref{thm:D} allow any distribution of the points on the sphere. For uniform points and independent signs in the range $m\le d/\log(2d)$ or $n\le C'd$, exact fits are already covered by \cite[Theorem~3]{Agr}; Section~7.2 of \cite{Agr} also writes out approximate fits for uniform error, whereas mean-square fits below the noise level are not written out there. Our theorems go beyond that range (in particular covering $m=d$, $n\asymp d^{3/2}$), and Theorems~\ref{thm:A} and~\ref{thm:D} require no uniformity assumption on the points.
+
+All proofs bound a Rademacher average and conclude that no function in the class fits (Section~\ref{sec:noise}). For Theorems~\ref{thm:A} and~\ref{thm:D} the Lipschitz constant controls the sum of the \emph{squares} of the outer coefficients: for Theorem~\ref{thm:A} through a rigidity property of kinks which meet (Lemma~\ref{lem:rigidity}), for Theorem~\ref{thm:D} through one degree of the Hermite expansion. Theorems~\ref{thm:B} and~\ref{thm:C} use uniform data: each profile, or unit, is split into dyadic ranges according to the size of $\inn{w}{x}\sqrt d$, the central ranges are handled by chaining and the tails deterministically.
+
+\section{Setting and results}\label{sec:results}
+
+\subsection{Data and networks}
+Throughout, \phantomsection\label{nd:d}$d\ge3$, \phantomsection\label{nd:sphere}$\Sd$ is the unit sphere of $\R^d$, $\inn\cdot\cdot$ and $|\cdot|$ are the Euclidean inner product and norm (for a finite set, $|\cdot|$ is its cardinality), and \phantomsection\label{nd:bracket}$[n]=\{1,\dots,n\}$. The data \phantomsection\label{nd:data}$(x_1,y_1),\dots,(x_n,y_n)$ are independent and identically distributed, with $x_i\in\Sd$ and $|y_i|\le1$. We speak of \emph{uniform data} when the $x_i$ are uniform on $\Sd$. Put \phantomsection\label{nd:eta}$\eta(x)=\EE[y_i\mid x_i=x]$, \phantomsection\label{nd:z}$z_i=y_i-\eta(x_i)$ and \phantomsection\label{nd:sigma}$\sigma^2=\EE z_i^2$; we assume $\sigma^2>0$, and note $\sigma^2\le1$. Independent uniform signs, independent of the points, are the case $\eta=0$, $\sigma^2=1$. Let \phantomsection\label{nd:eps}$\eps\in(0,\sigma^2]$ and \phantomsection\label{nd:delta}$\delta\in(0,1)$. For a function $h$ on $\Sd$ write \phantomsection\label{nd:Pn}$P_nh=\frac1n\sum_ih(x_i)$ and $\|h\|_n=(P_nh^2)^{1/2}$. We say that $f:\Sd\to\R$ \phantomsection\label{nd:fits}\emph{fits} if
+\[
+   \frac1n\sum_{i=1}^n\bigl(f(x_i)-y_i\bigr)^2\le\sigma^2-\eps .
+\]
+Let \phantomsection\label{nd:lip}$\Lip(f)=\sup_{x\ne x'}|f(x)-f(x')|/|x-x'|$, the supremum over $x,x'\in\Sd$. Let \phantomsection\label{nd:relu}$\relu(t)=\max\{t,0\}$ and \phantomsection\label{nd:clip}$\clip(t)=\max\{-1,\min\{1,t\}\}$. The letters \phantomsection\label{nd:s}$s_1,\dots,s_n$ denote independent uniform signs, independent of the data, and $\EE_s$ is the expectation over them.
+
+A \phantomsection\label{nd:net}\emph{ReLU network of width $m$} (with an affine part) is a function
+\begin{equation}\label{eq:net}
+   f(x)=\inn vx+c+\sum_{j=1}^{m}a_j\,\relu(\inn{w_j}{x}-t_j),\qquad |w_j|=1,
+\end{equation}
+with arbitrary $v\in\R^d$ and $c,a_j,t_j\in\R$. A unit with an inner weight of any nonzero length can be brought to this form by rescaling $a_j$ and $t_j$, and a unit with zero inner weight is a constant. The affine part only enlarges the class of \cite{BLN}. For a set $J$ of units, \phantomsection\label{nd:gram}$G_J=(\inn{w_j}{w_l})_{j,l\in J}$ is its Gram matrix. A number is \phantomsection\label{nd:dyadic}\emph{dyadic} if it is one of $1,2,4,8,\dots$; sums over $T$ are over dyadic $T$. Unless said otherwise, \phantomsection\label{nd:const}$c$ and $C$ denote positive absolute constants which may change from line to line.
+
+\subsection{Results}
+In a network without biases ($t_j=0$), units with $w_k=\pm w_j$ can be merged: $\relu(-r)=\relu(r)-r$, so $a_j\relu(\inn{w_j}x)+a_k\relu(-\inn{w_j}x)$ equals $(a_j+a_k)\relu(\inn{w_j}x)$ plus a linear function. After merging there are $m'\le m$ units with pairwise non-parallel directions; the merged coefficients are again called $a_j$. We say that the network is in \phantomsection\label{nd:genpos}\emph{general position} if any $\min\{m',d-1\}$ of the remaining directions are linearly independent.
+
+\begin{maintheorem}[No biases, general position]\label{thm:A}
+Let $f$ be a ReLU network of width $m$ without biases, in general position. Then its merged coefficients satisfy
+\[
+   \sum_{j\le m'}a_j^2\le4\,q\,\Lip(f)^2,\qquad q=\Bigl\lceil\frac{m}{d-2}\Bigr\rceil .
+\]
+Consequently, if $n\ge2^{16}\eps^{-2}\log(8/\delta)$, then with probability at least $1-\delta$ every such network that fits (chosen after seeing the data) has
+\[
+   \Lip(f)\ge\frac{\eps}{768}\sqrt{\frac{n}{mq}} .
+\]
+The points may have any distribution on $\Sd$.
+\end{maintheorem}
+
+If $m\le Kd$ with $K\ge1$, then $q\le\lceil3K\rceil$ and the bound is $c_K\eps\sqrt{n/m}$. No relation between $n$ and $d$ is assumed.
+
+The next two theorems use two absolute constants: \phantomsection\label{nd:CB}$C_B=256K_1$, where $K_1$ is the constant of Lemma~\ref{lem:frame}, and the constant $c_B$ obtained in the proof of Theorem~\ref{thm:B}.
+
+\begin{maintheorem}[Well-conditioned directions, any Lipschitz profiles]\label{thm:B}
+Assume uniform data. Let \phantomsection\label{nd:lambda}$\lambda\in(0,1]$ and let \phantomsection\label{nd:p}$p$ be an integer with $0\le p\le d-2$. Assume
+\[
+   n\ge\max\{d,\,2^{16}\eps^{-2}\log(8/\delta)\},\qquad
+   d\ge\max\{C_B\lambda^{-1}\log(en/d),\,\log(8/\delta)\}.
+\]
+With probability at least $1-\delta$, every function
+\[
+   f(x)=\inn vx+c+\sum_{j=1}^{p}g_j(\inn{w_j}x),
+\]
+with Lipschitz functions \phantomsection\label{nd:gj}$g_j:[-1,1]\to\R$ and unit vectors $w_j$ with $(\inn{w_j}{w_l})_{j,l\le p}\ge\lambda I$, which fits (all of $v,c,w_j,g_j$ chosen after seeing the data) has
+\[
+   \Lip(f)\ge c_B\,\eps\,\lambda^{3/2}\sqrt{\frac{n}{p+1}} .
+\]
+\end{maintheorem}
+
+A network of width $m$ with any Lipschitz activation, or a different one in each neuron, is such a sum with $p$ the number of distinct lines spanned by its inner weights, so $p\le m$. The condition is on the Gram matrix of those $p$ directions. It restricts $p$: by Lemma~\ref{lem:random}, independent uniform directions satisfy it with an absolute $\lambda$ if $p$ is at most a small multiple of $d$, but not if $p=d-2$. Indeed $\lambda$ is at most the squared distance from $w_p$ to the span of $w_1,\dots,w_{p-1}$, whose expectation for uniform directions is $(d-p+1)/d=3/d$; so with probability at least $9/10$ one has $\lambda\le30/d$, and then $C_B\lambda^{-1}\log(en/d)>d$.
+
+For $p=1$ a related statement is \cite[Theorem~4.4]{ShmNote}: for independent sign labels it gives $c\,\eps\min\{\sqrt n,d\}$ with no condition linking $d$ and $n$, whereas Theorem~\ref{thm:B} at $p=1$ gives $c\,\eps\sqrt n$, improving that bound when $d<\sqrt n$ at the price of the condition $d\ge C_B\log(en/d)$. The proof of \cite[Theorem~4.4]{ShmNote} contains the bound $|g'(r)|\sqrt{1-r^2}\le\Lip(f)$ on the slope of the profile, which is the case $p=1$, $v=0$ of \eqref{eq:slope} below. The deterministic deep-cap estimate \cite[Lemma~5.2]{ShmNote} (see also \cite[Lemma~2.3]{ShmNote}), which gives $\sum_i\relu(\inn{u}{x_i}-\tau)\le A/\tau$ for $\tau\ge C\sqrt{\log(en)/d}$, is the antecedent of the tail bound used in Theorem~\ref{thm:C} below, where Lemma~\ref{lem:frame}(ii) improves the threshold scale from $\log(en)$ to $\log(en/d)$.
+
+\begin{maintheorem}[ReLU, width of order $d$, arbitrary biases]\label{thm:C}
+Assume uniform data, let $\lambda\in(0,1]$ and \phantomsection\label{nd:K}$K\ge1$, and let $n$ and $d$ be as in Theorem~\ref{thm:B}. There is $c(K,\lambda)>0$ such that with probability at least $1-\delta$ the following holds. Every ReLU network \eqref{eq:net} of width $m\le Kd$, with arbitrary biases, such that
+\begin{equation}\label{eq:RIP}
+   G_J\ge\lambda I\qquad\text{for every set $J$ of units with $|J|\le\lambda d$,}
+\end{equation}
+and which fits, has
+\[
+   \Lip(f)\ge c(K,\lambda)\,\eps\sqrt{n/m}.
+\]
+\end{maintheorem}
+
+Condition \eqref{eq:RIP} is on the family $(w_j)_{j\le m}$ indexed by the units. When $\lambda d\ge2$ it therefore excludes two units with equal or opposite directions, whatever their biases. The directions may depend on the data. Independent uniform directions with $m\le Kd$ satisfy \eqref{eq:RIP} with high probability for a $\lambda$ depending only on $K$ (Lemma~\ref{lem:random}).
+
+\begin{maintheorem}[Nearly orthogonal directions, width polynomial in $d$]\label{thm:D}
+For every integer \phantomsection\label{nd:k}$k\ge1$ there are positive constants $c_k$, $C_k$, $c_D(k)$ with the following property. Let $f$ be a ReLU network of width $m\le c_kd^k$ without biases, with \phantomsection\label{nd:rho}$|\inn{w_j}{w_l}|\le\rho$ for all $j\ne l$, where $m\rho^{2k}\le1/2$. Then
+\[
+   \sum_{j\le m}a_j^2\le C_k\Lip(f)^2 .
+\]
+Consequently, if $n\ge2^{16}\eps^{-2}\log(8/\delta)$, then with probability at least $1-\delta$ every such network that fits (chosen after seeing the data) has
+\[
+   \Lip(f)\ge c_D(k)\,\eps\sqrt{n/m}.
+\]
+The points may have any distribution on $\Sd$, and no general position is assumed.
+\end{maintheorem}
+
+Fix $A\ge1$. Independent uniform directions with $m\le d^A$ satisfy the hypotheses with $k=\lfloor A\rfloor+1$, with probability tending to one as $d\to\infty$. Indeed, by Lemma~\ref{lem:cap} and a union bound over at most $d^{2A}$ pairs, $\max_{j\ne l}|\inn{w_j}{w_l}|^2\le8A(\log d)/d$ except with probability at most $2d^{-2A}$; then $m\rho^{2k}\le d^A(8A\log d/d)^k\to0$ since $k>A$, and $m\le c_kd^k$ for large $d$. An earlier joint-rigidity statement for incoherent clusters with thresholds above the bulk scale appears in \cite[Lemma~5.1]{ShmNote}, complementing Theorem~\ref{thm:D}, which treats zero biases.
+
+\section{From Rademacher averages to the absence of a fit}\label{sec:noise}
+
+The first lemma is the usual separation of the noise from the regression function, as in \cite{BS} and \cite[Lemma~5.3]{Shm}, followed by symmetrisation. All classes to which it and its consequences are applied below consist of functions with a common Lipschitz constant, hence are separable for the supremum norm; so the suprema are measurable.
+
+\begin{lemma}\label{lem:noise}
+Let $n\ge1024\,\eps^{-2}\log(8/\delta)$. To every sample of points let there be assigned a class $\Fc$ of functions on $\Sd$, separable for the supremum norm; it may depend on the points but not on the labels. Let $\Ev$ be an event, depending only on the points, on which
+\begin{equation}\label{eq:radhyp}
+   \EE_s\sup_{f\in\Fc}\Bigl|\sum_{i=1}^ns_i\clip f(x_i)\Bigr|\le\frac{\eps n}{32}.
+\end{equation}
+Then with probability at least $\PP(\Ev)-\delta/2$ no member of $\Fc$ fits. Condition \eqref{eq:radhyp} holds in particular if $\EE_s\sup_{f\in\Fc}|\sum_{i=1}^ns_if(x_i)|\le\eps n/64$.
+\end{lemma}
+
+\begin{proof}
+The last assertion is the contraction principle \cite[Theorem~4.12]{LT}, $\clip$ being $1$-Lipschitz with $\clip0=0$. Let $f\in\Fc$ fit and put $\bar f=\clip\circ f$. Since $|y_i|\le1$, clipping does not increase $|f(x_i)-y_i|$, so $\bar f$ fits. Expanding $(\bar f(x_i)-y_i)^2$ around $\eta(x_i)$, averaging and dropping the nonnegative average of $(\bar f-\eta)^2$ gives
+\[
+   \frac2n\sum_{i=1}^nz_i\bar f(x_i)\ge\frac1n\sum_{i=1}^nz_i^2-\sigma^2+\eps+\frac2n\sum_{i=1}^nz_i\eta(x_i).
+\]
+Here $z_i^2\in[0,4]$ has mean $\sigma^2$ and $z_i\eta(x_i)\in[-2,2]$ has mean zero. By Hoeffding's inequality \cite[Theorem~2.2.6]{Ver}, outside an event of probability at most $2e^{-n\eps^2/128}+2e^{-n\eps^2/512}$ we have $|\frac1n\sum z_i^2-\sigma^2|\le\eps/4$ and $|\frac1n\sum z_i\eta(x_i)|\le\eps/8$, and then $\sum_iz_i\bar f(x_i)\ge\eps n/4$. Hence on this good event a fit forces \phantomsection\label{nd:W}$W\ge\eps n/4$, where
+\[
+   W=\sup_{f\in\Fc}\Bigl|\sum_{i=1}^nz_i\clip f(x_i)\Bigr| .
+\]
+Condition on points in $\Ev$. The $z_i$ are independent, centred and $|z_i|\le2$. By symmetrisation \cite{LT}, and then the contraction principle for the multipliers $|z_i|\le2$,
+\[
+   \EE W\le2\,\EE\sup_{f\in\Fc}\Bigl|\sum_{i=1}^ns_iz_i\clip f(x_i)\Bigr|\le4\,\EE\sup_{f\in\Fc}\Bigl|\sum_{i=1}^ns_i\clip f(x_i)\Bigr|\le\frac{\eps n}{8}.
+\]
+Changing one label changes $W$ by at most $2$, so by the bounded differences inequality \cite{McD}, $\PP(W\ge\EE W+\eps n/16)\le e^{-n\eps^2/512}$. Off this event $W<3\eps n/16<\eps n/4$. The three exceptional probabilities add up to at most $5e^{-n\eps^2/512}\le\delta/2$.
+\end{proof}
+
+The next lemma says that a bound on $\sum|a_j|$ forbids fitting without biases. It is the argument behind \cite[Theorem~3]{BLN}, run at the noise level.
+
+\begin{lemma}\label{lem:l1}
+Let $n\ge2^{16}\eps^{-2}\log(8/\delta)$ and \phantomsection\label{nd:P}$0\le P\le\eps\sqrt n/384$. With probability at least $1-\delta/2$ no function
+\[
+   f(x)=\inn vx+c+h(x),\qquad h(x)=\sum_j\frac{a_j}{2}\,|\inn{w_j}x|,
+\]
+with $|w_j|=1$, $\sum_j|a_j|\le P$, $|v|\le P/2$, any finite number of units and any $c\in\R$, fits.
+\end{lemma}
+
+\begin{proof}
+If $f$ fits then $\|f\|_n\le\|f-y\|_n+\|y\|_n\le2$, where $\|f-y\|_n^2=\frac1n\sum_i(f(x_i)-y_i)^2$ and $\|y\|_n^2=\frac1n\sum_iy_i^2$. Since $|h|\le P/2$ and $|\inn vx|\le P/2$, this gives $|c|\le2+P$. It therefore suffices to treat the class $\Fc$ of functions as above with $|c|\le2+P$; it does not depend on the data. We have $\EE_s|\sum_is_ix_i|\le\sqrt n$ and $\EE_s|\sum_is_i|\le\sqrt n$, and by the contraction principle
+\[
+   \EE_s\sup_{|u|=1}\Bigl|\sum_{i=1}^ns_i|\inn u{x_i}|\Bigr|\le2\,\EE_s\sup_{|u|=1}\Bigl|\sum_{i=1}^ns_i\inn u{x_i}\Bigr|\le2\sqrt n .
+\]
+Hence
+\[
+   \EE_s\sup_{f\in\Fc}\Bigl|\sum_{i=1}^ns_if(x_i)\Bigr|\le\sqrt n\Bigl(\frac P2+(2+P)+\frac P2\cdot2\Bigr)=\sqrt n\,(2+2.5P).
+\]
+With $P\le\eps\sqrt n/384$ and $n\ge2^{16}\eps^{-2}$ the right side is at most $\eps n/64$. Apply Lemma~\ref{lem:noise} with $\Ev$ the sure event.
+\end{proof}
+
+\section{Joint rigidity and the proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+It is known that the weighted coefficient $|a_j|\sqrt{1-t_j^2}$ of a single kink is bounded by $2\Lip(f)$ \cite[Lemma~3.2]{Shm}. The same holds for the sum of squares over a family of kinks which meet.
+
+\begin{lemma}\label{lem:rigidity}
+Let $f$ be as in \eqref{eq:net}, with \phantomsection\label{nd:L}$L=\Lip(f)$. Let $J$ be a set of units with $|J|\le d-2$, such that $(w_j)_{j\in J}$ is linearly independent, $t_J^{\mathsf T}G_J^{-1}t_J<1$, where $t_J=(t_j)_{j\in J}$, and the affine set \phantomsection\label{nd:flat}$\mathcal A=\{x\in\R^d:\inn{w_j}x=t_j,\ j\in J\}$ is contained in none of the hyperplanes \phantomsection\label{nd:H}$H_k=\{x:\inn{w_k}x=t_k\}$, $k\notin J$. Then
+\[
+   \sum_{j\in J}a_j^2\,(1-t_j^2)\le4L^2.
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $J\ne\emptyset$. The point of $\mathcal A$ nearest to the origin lies in $\mathrm{span}(w_J)$ and has squared norm $t_J^{\mathsf T}G_J^{-1}t_J<1$. Hence $\mathcal A\cap\Sd$ is a sphere of dimension $d-|J|-1\ge1$ and positive radius, whose affine hull is $\mathcal A$. Each $H_k$, $k\notin J$, does not contain $\mathcal A$ and so meets this sphere in a null set. Choose $x_0\in\mathcal A\cap\Sd$ on none of these $H_k$. The only point of $\mathcal A$ in $\mathrm{span}(w_J)$ has norm less than one, so $x_0\notin\mathrm{span}(w_J)$. Let $\Pi_x=I-xx^{\mathsf T}$ be the projection onto the tangent space of $\Sd$ at $x$. The vectors $\Pi_{x_0}w_j=w_j-t_jx_0$, $j\in J$, are linearly independent: $\sum\mu_j(w_j-t_jx_0)=0$ and $x_0\notin\mathrm{span}(w_J)$ force $\sum\mu_jw_j=0$. So for every \phantomsection\label{nd:theta}$\theta\in\{-1,1\}^J$ there is a vector $\tau$ tangent at $x_0$ with $\inn{w_j}{\tau}=\theta_j$ for $j\in J$.
+
+Put $x_h=(x_0+h\tau)/|x_0+h\tau|$. For small $h>0$ we have $\inn{w_j}{x_h}-t_j=h\theta_j+O(h^2)$ for $j\in J$, and every other unit is on the same side of its kink at $x_h$ as at $x_0$. So near $x_h$ the function $f$ on $\Sd$ is the restriction of an affine function, with linear part
+\[
+   V_\theta=v+\sum_{k\notin J,\ \inn{w_k}{x_0}>t_k}a_kw_k+\sum_{j\in J,\ \theta_j=1}a_jw_j,
+\]
+and therefore $|\Pi_{x_h}V_\theta|\le L$. Let $h\to0$. With $\beta_j=a_j\Pi_{x_0}w_j$ and $\beta_0$ the projection $\Pi_{x_0}$ of the first two terms of $V_\theta$ this reads
+\[
+   \Bigl|\beta_0+\sum_{\theta_j=1}\beta_j\Bigr|\le L\qquad\text{for every }\theta\in\{-1,1\}^J.
+\]
+Subtracting the vectors for $\theta$ and $-\theta$ gives $|\sum_{j\in J}\theta_j\beta_j|\le2L$. Averaging the square over uniform $\theta$ gives $\sum_{j\in J}|\beta_j|^2\le4L^2$. Finally $|\beta_j|^2=a_j^2(1-t_j^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:A}}]
+Merge parallel units, and cut the $m'$ remaining units into at most $q$ blocks of size at most $d-2$. Let $J$ be a block and $k\notin J$. By general position the directions of $J\cup\{k\}$, at most $\min\{m',d-1\}$ in number, are linearly independent; thus $w_k\notin\mathrm{span}(w_J)$, so $H_k=w_k^\perp$ does not contain $\mathcal A=\mathrm{span}(w_J)^\perp$. Lemma~\ref{lem:rigidity} with $t_J=0$ gives $\sum_Ja_j^2\le4L^2$, where $L=\Lip(f)$. Summing over the blocks, $\sum a_j^2\le4qL^2$, and hence
+\[
+   \sum_{j\le m'}|a_j|\le P:=2L\sqrt{mq}.
+\]
+Since $\relu(r)=\frac r2+\frac{|r|}2$, we have $f=\inn{v'}x+c+h$ with \phantomsection\label{nd:vprime}$v'\in\R^d$ and $h=\sum_j\frac{a_j}2|\inn{w_j}x|$. As $h$ is even, $\inn{v'}x=(f(x)-f(-x))/2$, so $|v'|\le L\le P/2$.
+
+Now apply Lemma~\ref{lem:l1} with the fixed number $P_0=\eps\sqrt n/384$: with probability at least $1-\delta/2$ none of the functions described there, with $P=P_0$, fits. If $L\le\frac{\eps}{768}\sqrt{n/(mq)}$ then $2L\sqrt{mq}\le P_0$, so $f$ is one of those functions. Hence on this event every fit has $\Lip(f)>\frac{\eps}{768}\sqrt{n/(mq)}$.
+\end{proof}
+
+\section{Uniform points on the sphere}\label{sec:data}
+
+In this section and the next two the data are uniform, $n\ge d$, and we write \phantomsection\label{nd:beta}\phantomsection\label{nd:ell}
+\[
+   \beta=n/d\ge1,\qquad\ell=\log(en/d)\ge1 .
+\]
+We first record a bound for caps.
+
+\begin{lemma}\label{lem:cap}
+Let $X$ be uniform on $\Sd$, $|u|=1$, $0\le t<1$ and \phantomsection\label{nd:pt}$p(t)=\PP(\inn uX\ge t)$. Then $p(t)\le e^{-dt^2/2}$, and if $t>1/2$ then $p(t)\le(1-t^2)^{(d-1)/2}$.
+\end{lemma}
+
+\begin{proof}
+The number $p(t)$ is the proportion of the unit ball occupied by the cone $\{rx:0\le r\le1,\ x\in\Sd,\ \inn ux\ge t\}$. If $t^2\le\frac12$, this cone lies in the ball with centre $tu$ and radius $\sqrt{1-t^2}$: for $b=\inn ux\ge t$ one has $|rx-tu|^2\le r^2-2rt^2+t^2$, which is convex in $r$ and at most $1-t^2$ at $r=0,1$. So $p(t)\le(1-t^2)^{d/2}\le e^{-dt^2/2}$. If $t^2>\frac12$, the cone lies in the ball with centre $u/(2t)$ and radius $1/(2t)$, since $|rx-u/(2t)|^2=r^2-rb/t+1/(4t^2)\le1/(4t^2)$; so $p(t)\le(2t)^{-d}\le e^{-dt^2/2}$, because $\log(2t)\ge t^2/2$ on $[2^{-1/2},1]$.
+
+For the second bound, $p(t)=\chi\int_t^1(1-b^2)^{(d-3)/2}\,db$ with \phantomsection\label{nd:chi}$\chi=\Gamma(d/2)/(\sqrt\pi\,\Gamma((d-1)/2))\le\sqrt{(d-1)/(2\pi)}$, by $\Gamma(a+\frac12)\le\sqrt a\,\Gamma(a)$ for $a>0$ (log-convexity of $\Gamma$). Inserting the factor $b/t\ge1$ in the integral gives $p(t)\le\chi(1-t^2)^{(d-1)/2}/(t(d-1))$, and for $t>\frac12$, $d\ge3$ the constant $2\chi/(d-1)$ is less than one.
+\end{proof}
+
+\begin{lemma}\label{lem:frame}
+There is an absolute constant \phantomsection\label{nd:K0}$K_0\ge1$ such that the event \phantomsection\label{nd:Ev}
+\[
+   \Ev=\Bigl\{\lambda_{\max}\Bigl(\sum_{i\in S}x_ix_i^{\mathsf T}\Bigr)\le K_0\Bigl(1+\frac{|S|\log(en/|S|)}{d}\Bigr)\ \text{for all nonempty }S\subset[n]\Bigr\}
+\]
+has probability at least $1-2e^{-d}$. Put \phantomsection\label{nd:K1}$K_1=5K_0$ and, for $|u|=1$ and $t>0$, \phantomsection\label{nd:Lam}$\Lambda(u,t)=\{i:|\inn u{x_i}|\ge t\}$. On $\Ev$ the following hold.
+\begin{itemize}
+\item[(i)] $\lambda_{\max}(\sum_{i\le n}x_ix_i^{\mathsf T})\le2K_0n/d$.
+\item[(ii)] If $t^2>K_1\ell/d$, then $\sum_{i\in\Lambda(u,t)}\inn u{x_i}^2\le K_1$.
+\item[(iii)] With $\tau=t\sqrt d$, $\displaystyle\frac{|\Lambda(u,t)|}{n}\le e^{1-\tau^2/(2K_0)}+\frac{2K_0d}{n\tau^2}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+The vectors $\sqrt d\,x_i$ are isotropic and sub-Gaussian with an absolute constant \cite{Ver}. By \cite[Theorem~4.6.1]{Ver}, applied to the matrix with rows $\sqrt d\,x_i$, $i\in S$, there is an absolute $C$ such that for every $u_0\ge0$, with probability at least $1-2e^{-u_0^2}$,
+\[
+   \lambda_{\max}\Bigl(\sum_{i\in S}x_ix_i^{\mathsf T}\Bigr)\le\frac{\bigl(\sqrt{|S|}+C(\sqrt d+u_0)\bigr)^2}{d}.
+\]
+Take $u_0^2=2|S|\log(en/|S|)+d$. The right side is then at most $K_0(1+|S|\log(en/|S|)/d)$ for a suitable $K_0$. There are at most $(en/r)^r$ sets of size $r$, so the probability that some set fails is at most
+\[
+   2e^{-d}\sum_{r=1}^n\Bigl(\frac{en}{r}\Bigr)^{r}\Bigl(\frac{en}{r}\Bigr)^{-2r}\le2e^{-d}\sum_{r\ge1}e^{-r}\le2e^{-d}.
+\]
+(i) Take $S=[n]$ and use $n\ge d$.
+
+(ii) Let \phantomsection\label{nd:r1}$r_*=\lceil d/\ell\rceil\le n$. Every $S$ with $|S|\le r_*$ has $\lambda_{\max}\le K_1$. If $d<\ell$ then $r_*=1$ and this is clear. Otherwise $r_*\le2d/\ell$; the function $r\mapsto r\log(en/r)$ increases on $(0,n]$; and $\log(en/r_*)\le\log(e\beta\ell)=\ell+\log\ell\le2\ell$. So $|S|\log(en/|S|)\le4d$ and $\lambda_{\max}\le5K_0$. Now if $|\Lambda(u,t)|\ge r_*$, a subset $S\subset\Lambda(u,t)$ with $|S|=r_*$ gives $r_*t^2\le K_1$, hence $t^2\le K_1\ell/d$, against the assumption. So $|\Lambda(u,t)|<r_*$, and the claim follows.
+
+(iii) Let $\nu=|\Lambda(u,t)|$, and assume $\nu\ge1$. Then $\nu t^2\le K_0\bigl(1+\nu\log(en/\nu)/d\bigr)$. If $K_0\log(en/\nu)/d\le t^2/2$, this gives $\nu\le2K_0/t^2$. Otherwise $\nu<en\,e^{-t^2d/(2K_0)}$.
+\end{proof}
+
+\subsection*{Dyadic shells}
+Let \phantomsection\label{nd:IT}$I_1=[0,1/\sqrt d]$ and $I_T=(T/(2\sqrt d),T/\sqrt d]$ for dyadic $T\ge2$. Let \phantomsection\label{nd:GT}$\Gc_T$ be the set of $1$-Lipschitz functions $g:[-1,1]\to\R$ with $g(0)=0$ and $g'(r)=0$ for almost every $r$ with $|r|\notin I_T$, and let \phantomsection\label{nd:ZT}
+\[
+   Z_T=\sup_{|u|=1,\ g\in\Gc_T}\Bigl|\sum_{i=1}^ns_ig(\inn u{x_i})\Bigr| .
+\]
+Let \phantomsection\label{nd:T1}$T_1$ be the least dyadic number with $T_1^2\ge4K_1\ell$; then $T_1^2<16K_1\ell$.
+
+\begin{lemma}\label{lem:shells}
+On $\Ev$ there are numbers \phantomsection\label{nd:omega}$\omega_T$ such that
+\begin{itemize}
+\item[(i)] $\|g(\inn u\cdot)\|_n\le\omega_T/\sqrt d$ for all $|u|=1$ and $g\in\Gc_T$;
+\item[(ii)] $\sum_{T\le T_1}T\omega_T\le C$;
+\item[(iii)] $\sum_{T\le T_1}T\,\EE_sZ_T\le C\sqrt n$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) For $T=1$ use $|g(r)|\le|r|$ and Lemma~\ref{lem:frame}(i): one may take $\omega_1=\sqrt{2K_0}$. For $T\ge2$, $g$ vanishes on $|r|\le T/(2\sqrt d)$ and $|g|\le T/(2\sqrt d)$. So Lemma~\ref{lem:frame}(iii) with $\tau=T/2$ gives
+\[
+   \|g(\inn u\cdot)\|_n^2\le\frac{T^2}{4d}\Bigl(e^{1-T^2/(8K_0)}+\frac{8K_0}{\beta T^2}\Bigr),
+   \qquad\text{so}\qquad\omega_T^2=\frac{T^2}{4}e^{1-T^2/(8K_0)}+\frac{2K_0}{\beta}
+\]
+will do. In all cases $\omega_T\le C\bigl(Te^{-T^2/(16K_0)}+\beta^{-1/2}\bigr)\le C'$.
+
+(ii) The exponential parts give a convergent series. The other parts add up to at most $CT_1\beta^{-1/2}$, which is bounded since $T_1\le C\sqrt{\log(e\beta)}$.
+
+(iii) By Lemma~\ref{lem:frame}(i),
+\[
+   \|g(\inn u\cdot)-\tilde g(\inn{\tilde u}\cdot)\|_n\le\sup|g-\tilde g|+|u-\tilde u|\sqrt{2K_0/d}
+\]
+for $g,\tilde g\in\Gc_T$ and unit vectors $u,\tilde u$. A member of $\Gc_T$ is determined by its values on the set $\{|r|\in I_T\}$, of length at most $2T/\sqrt d$, and is constant on each component of the complement; so $\Gc_T$ has a net in the supremum norm at scale \phantomsection\label{nd:epsilon}$\epsilon$ of logarithmic size at most $CT/(\sqrt d\,\epsilon)$. Together with a net of $\Sd$ \cite[Corollary~4.2.13]{Ver} this shows that the covering number \phantomsection\label{nd:N}$N(\epsilon)$ of the class $\{g(\inn u\cdot)\}$ in $\|\cdot\|_n$ satisfies
+\[
+   \log N(\epsilon)\le d\log\Bigl(1+\frac{C}{\epsilon\sqrt d}\Bigr)+\frac{CT}{\epsilon\sqrt d}.
+\]
+The process $(u,g)\mapsto\sum_is_ig(\inn u{x_i})$ vanishes at $g=0$ and has sub-Gaussian increments for the distance $\sqrt n\,\|\cdot\|_n$. By Dudley's inequality \cite[Theorem~8.1.3]{Ver} and part (i), and after the substitution $\epsilon=a/\sqrt d$,
+\[
+   \EE_sZ_T\le C\sqrt n\int_0^{2\omega_T}\Bigl[\sqrt{\log(1+C/a)}+\sqrt{\frac{CT}{da}}\Bigr]da\le C'\sqrt n\Bigl(\omega_T^{3/4}+\sqrt{T\omega_T/d}\Bigr),
+\]
+using $\log(1+b)\le2\sqrt b$. Multiply by $T$ and sum over $T\le T_1$. The exponential parts of $\omega_T$ again give convergent series. The other parts give at most $CT_1\beta^{-3/8}$ and $CT_1^{3/2}\beta^{-1/4}$, both bounded.
+\end{proof}
+
+\subsection*{Blocks}
+Let now $\lambda\in(0,1]$ and $d\ge C_B\lambda^{-1}\ell$. Let \phantomsection\label{nd:Tstar}$T_*$ be the largest dyadic number with $T_*^2\le\lambda d/4$, and for dyadic $T\le T_*$ let \phantomsection\label{nd:bT}$b(T)=\lfloor\lambda d/(4T^2)\rfloor\ge1$. Since $T_1^2<16K_1\ell\le\lambda d/16$, we have $T_1\le T_*$. Since $b(T)\ge\lambda d/(8T^2)$, a set $U$ can be cut into at most $1+8|U|T^2/(\lambda d)$ blocks of size at most $b(T)$.
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:B}
+
+Work on the event $\Ev$ of Lemma~\ref{lem:frame}; $\PP(\Ev)\ge1-2e^{-d}\ge1-\delta/2$ because $d\ge\log(8/\delta)$. Let $L\ge\Lip(f)$.
+
+\subsection*{Normal form}
+Write \phantomsection\label{nd:gamma}$v=\sum_j\gamma_jw_j+v_\perp$ with $v_\perp\perp\mathrm{span}(w_1,\dots,w_p)$, add $\gamma_jr$ to $g_j(r)$, and, if $v_\perp\ne0$, adjoin the direction $v_\perp/|v_\perp|$ with profile $r\mapsto|v_\perp|r$. The Gram matrix remains $\ge\lambda I$, since the new direction is orthogonal to the others and $\lambda\le1$. Put the values $g_j(0)$ into $c$. So we may assume, with \phantomsection\label{nd:pprime}$p'\le p+1\le d-1$ directions,
+\[
+   f(x)=c+\sum_{j=1}^{p'}g_j(\inn{w_j}x),\qquad g_j(0)=0 .
+\]
+
+\subsection*{Separating the profiles}
+Let \phantomsection\label{nd:V}$V=\mathrm{span}(w_1,\dots,w_{p'})$ and let $e$ be a unit vector orthogonal to $V$. For $\zeta\in V$ with $|\zeta|<1$ put $\Phi(\zeta)=\zeta+\sqrt{1-|\zeta|^2}\,e\in\Sd$, so that $f(\Phi(\zeta))=c+\sum_jg_j(\inn{w_j}\zeta)$. The derivative of $\Phi$ at $\zeta$ has operator norm at most $(1-|\zeta|^2)^{-1/2}$, so $|\nabla(f\circ\Phi)(\zeta)|\le L(1-|\zeta|^2)^{-1/2}$ wherever $f\circ\Phi$ is differentiable. The map $\zeta\mapsto(\inn{w_j}\zeta)_{j\le p'}$ is a linear isomorphism of $V$ onto $\R^{p'}$ with $|\zeta|^2\le\lambda^{-1}\sum_j\inn{w_j}\zeta^2$, and $\nabla(f\circ\Phi)(\zeta)=\sum_jg_j'(\inn{w_j}\zeta)w_j$ almost everywhere. Since $|\sum\mu_jw_j|^2\ge\lambda\sum\mu_j^2$, it follows that
+\begin{equation}\label{eq:slope}
+   \sum_{j\le p'}g_j'(\inn{w_j}\zeta)^2\le\frac{L^2}{\lambda(1-|\zeta|^2)}\qquad\text{for almost every }\zeta\in V,\ |\zeta|<1 .
+\end{equation}
+We draw two consequences.
+
+(a) For almost every $r\in(-1,1)$, $|g_j'(r)|\le L/\sqrt{\lambda(1-r^2)}$. Indeed, write $\zeta=rw_j+\zeta_\perp$ with $\zeta_\perp\in V$ orthogonal to $w_j$. By Fubini's theorem, for almost every $r$ the inequality \eqref{eq:slope} holds for almost every $\zeta_\perp$; let $\zeta_\perp\to0$ through such points.
+
+(b) Put \phantomsection\label{nd:MjT}$M_j(T)=\operatorname{ess\,sup}_{|r|\le T/\sqrt d}|g_j'(r)|$ for $T\le T_*$. If $J$ is a set of indices with $|J|\le b(T)$, then $\sum_{J}M_j(T)^2\le2L^2/\lambda$. Indeed, let $|r_j|\le T/\sqrt d$ for $j\in J$ and $|r_k|\le\epsilon$ for $k\notin J$, and let $\zeta\in V$ have coordinates $\inn{w_j}{\zeta}=r_j$. Then $|\zeta|^2\le(|J|T^2/d+p'\epsilon^2)/\lambda\le1/2$ for small $\epsilon$. So \eqref{eq:slope} gives $\sum_Jg_j'(r_j)^2\le2L^2/\lambda$ for almost every point of a product set, and therefore the essential suprema may be taken one coordinate at a time.
+
+Consequently, cutting a set $U$ of indices into blocks of size $b(T)$, $\sum_UM_j(T)^2\le(2L^2/\lambda)(1+8|U|T^2/(\lambda d))$, and by the Cauchy--Schwarz inequality
+\begin{equation}\label{eq:sumM}
+   \sum_{j\in U}M_j(T)\le\sqrt{\frac{2|U|}{\lambda}}\,L+\frac{4|U|T}{\lambda\sqrt d}\,L .
+\end{equation}
+In particular, as $p'\le d$, we get $\sum_{j\le p'}M_j(T)\le6L\sqrt{p'}\,T/\lambda$.
+
+\subsection*{Splitting}
+Write \phantomsection\label{nd:gjT}$g_j=\sum_{T\le T_1}g_{j,T}+g_j^\infty$, where all the pieces vanish at $0$, $g_{j,T}'=g_j'\,\one[|r|\in I_T]$ and $(g_j^\infty)'=g_j'\,\one[|r|>T_1/\sqrt d]$.
+
+\emph{Central part.} If $M_j(T)>0$ then $g_{j,T}/M_j(T)\in\Gc_T$, and $g_{j,T}=0$ otherwise. Hence
+\[
+   \Bigl|\sum_{i=1}^ns_i\sum_{j=1}^{p'}g_{j,T}(\inn{w_j}{x_i})\Bigr|\le\Bigl(\sum_{j=1}^{p'}M_j(T)\Bigr)Z_T\le\frac{6L\sqrt{p'}}{\lambda}\,TZ_T,
+\]
+and by Lemma~\ref{lem:shells}(iii) the expected supremum of the whole central part is at most $CL\sqrt{p'n}/\lambda$.
+
+\emph{Tail part.} Here no randomness of the signs is used. Let \phantomsection\label{nd:Qj}$Q_j=\max\{M_j(T)/T:T_1<T\le T_*\}$, and $Q_j=0$ if there is no such $T$. We claim that
+\begin{equation}\label{eq:tail}
+   |g_j^\infty(r)|\le\bigl(\sqrt d\,Q_j+8\pi L\lambda^{-3/2}\bigr)\,r^2\,\one[|r|>T_1/\sqrt d].
+\end{equation}
+If $T_1/\sqrt d<|r|\le T_*/\sqrt d$, then $|r|$ lies in some $I_T$ with $T_1<T\le T_*$, where $T<2\sqrt d\,|r|$ and hence $|g_j'(r)|\le TQ_j\le2\sqrt d\,Q_j|r|$; integrating gives $|g_j^\infty(r)|\le\sqrt d\,Q_jr^2$. Beyond $T_*/\sqrt d$, which exceeds $\sqrt\lambda/4$ because $(2T_*)^2>\lambda d/4$, we use (a): the integral of $|g_j'|$ over the remaining range is at most $L\lambda^{-1/2}\int_0^1(1-b^2)^{-1/2}db=\pi L/(2\sqrt\lambda)$, and this is at most $8\pi Lr^2\lambda^{-3/2}$ since $r^2>\lambda/16$. This proves \eqref{eq:tail}.
+
+As $T_1^2/d>K_1\ell/d$, Lemma~\ref{lem:frame}(ii) and \eqref{eq:tail} give
+\[
+   \sum_{i=1}^n|g_j^\infty(\inn{w_j}{x_i})|\le K_1\bigl(\sqrt d\,Q_j+8\pi L\lambda^{-3/2}\bigr).
+\]
+To sum over $j$, let \phantomsection\label{nd:UT}$U_T$ be the set of $j$ with $Q_j>0$ whose maximum is attained at $T$ (choose one such $T$ for each $j$). The $U_T$ are disjoint, and by \eqref{eq:sumM}
+\[
+   \sum_jQ_j=\sum_T\frac1T\sum_{U_T}M_j(T)\le\sum_{T>T_1}\Bigl(\sqrt{\frac{2|U_T|}{\lambda}}\,\frac{L}{T}+\frac{4|U_T|}{\lambda\sqrt d}\,L\Bigr)\le\sqrt{\frac{2p'}{\lambda}}\,L+\frac{4p'}{\lambda\sqrt d}\,L,
+\]
+by Cauchy--Schwarz and $\sum_{T\ge2}T^{-2}=1/3$. Since $p'\le d\le n$, we conclude
+\begin{equation}\label{eq:tailsum}
+   \sum_{i=1}^n\sum_{j=1}^{p'}|g_j^\infty(\inn{w_j}{x_i})|\le CL\sqrt{p'n}\,\lambda^{-3/2}.
+\end{equation}
+No logarithm appears, because each profile is charged only at its own worst scale.
+
+\subsection*{The constant}
+Suppose $f$ fits; then $\|f\|_n\le2$ (as in the proof of Lemma~\ref{lem:l1}). By Lemma~\ref{lem:shells}(i),(ii),
+\[
+   \sum_{T\le T_1}\sum_{j=1}^{p'}\|g_{j,T}(\inn{w_j}\cdot)\|_n\le\sum_{T\le T_1}\sum_{j=1}^{p'}M_j(T)\frac{\omega_T}{\sqrt d}\le CL\sqrt{p'/d}\,/\lambda .
+\]
+For the tails, $\|\sum_jg_j^\infty(\inn{w_j}\cdot)\|_n\le n^{-1/2}\sum_i\sum_j|g_j^\infty(\inn{w_j}{x_i})|$, which is at most $CL\sqrt{p'}\lambda^{-3/2}$ by \eqref{eq:tailsum}. Hence $|c|\le2+CL\sqrt{p'}\,\lambda^{-3/2}$.
+
+\subsection*{Completing the proof of Theorem~\ref{thm:B}}
+\phantomsection\label{nd:FcB}Let $\Fc$ be the class of all functions $f(x)=c+\sum_{j=1}^{p'}g_j(\inn{w_j}{x})$ with $1\le p'\le p+1$, unit vectors $w_j$ whose Gram matrix satisfies $G_{[p']}\ge\lambda I$, Lipschitz functions $g_j$ with $g_j(0)=0$, $\Lip(f)\le L$ and $\|f\|_n\le 2$. It depends on the points but not on the labels. The three estimates give, on $\Ev$, for an absolute constant \phantomsection\label{nd:C2}$C_2$,
+\[
+   \EE_s\sup_{f\in\Fc}\Bigl|\sum_{i=1}^ns_if(x_i)\Bigr|\le\sqrt n\,\bigl(2+C_2L\sqrt{p+1}\,\lambda^{-3/2}\bigr).
+\]
+Take $c_B=1/(128C_2)$ and $L=c_B\eps\lambda^{3/2}\sqrt{n/(p+1)}$. The right side is at most $2\sqrt n+C_2c_B\eps n\le\eps n/64$, by the assumption on $n$. By Lemma~\ref{lem:noise}, with probability at least $1-\delta$ no member of $\Fc$ fits. Every $f$ of the theorem with $\Lip(f)\le L$ which fits would belong to $\Fc$. \qed
+
+\section{Proof of Theorem~\ref{thm:C}}\label{sec:C}
+
+\subsection*{Reduction}
+We reduce any width-$m$ network \eqref{eq:net} satisfying \eqref{eq:RIP} to one with $t_j\in[0,1)$ for all $j\in[m]$ without deleting units or changing the width $m$. For a unit with $t_j\ge1$, the term $a_j\relu(\inn{w_j}x-t_j)$ vanishes identically on $\Sd$; we replace $a_j$ by $0$ and $t_j$ by $0$ while keeping $w_j$ unchanged. For a unit with $t_j\le-1$, we have $\relu(\inn{w_j}x-t_j)=\inn{w_j}x-t_j$ on $\Sd$; we absorb $a_jw_j$ into $v$ and $-a_jt_j$ into $c$, and again set $a_j=0$ and $t_j=0$ while keeping $w_j$ unchanged. For a unit with $-1<t_j<0$, we use $\relu(\inn{w_j}x-t_j)=\inn{w_j}x-t_j+\relu(\inn{-w_j}x-(-t_j))$, absorbing $a_jw_j$ into $v$ and $-a_jt_j$ into $c$, and replacing $(w_j,t_j)$ by $(-w_j,-t_j)$. These operations preserve both the width $m\ge1$ and \eqref{eq:RIP}, since changing signs of vectors leaves the eigenvalues of every Gram matrix unchanged. Thus we may assume $t_j\in[0,1)$ for all $j$. Let $L\ge\Lip(f)$, and work on $\Ev$, with $\PP(\Ev)\ge1-\delta/2$. Note that $d\ge C_B\lambda^{-1}\ell$ gives $\lambda d\ge4$.
+
+\subsection*{The coefficients}
+For $T\le T_*$ let \phantomsection\label{nd:ST}$S_T$ be the set of units with $t_j\in I_T$. Call the units with $t_j>T_*/\sqrt d$ \emph{large}. Let $J$ be a set of at most $b(T)$ units with $t_j\le T/\sqrt d$. Then $t_J^{\mathsf T}G_J^{-1}t_J\le|J|T^2/(\lambda d)\le1/4$; next $|J|\le d/4\le d-2$; and $|J|+1\le\lambda d$, so that by \eqref{eq:RIP} $w_k\notin\mathrm{span}(w_J)$ for $k\notin J$. Hence $\mathcal A$ lies in no $H_k$ with $k\notin J$. So Lemma~\ref{lem:rigidity} applies, and since $t_j\le\sqrt\lambda/2\le1/2$ it gives $\sum_Ja_j^2\le6L^2$. Cutting $S_T$ into blocks, we get, with \phantomsection\label{nd:PT}$P_T$ defined by the right side,
+\begin{equation}\label{eq:PT}
+   \sum_{j\in S_T}|a_j|\le P_T:=2.5\,L\sqrt{|S_T|}+\frac{7L\,|S_T|\,T}{\sqrt{\lambda d}} .
+\end{equation}
+A large unit has $t_j>\sqrt\lambda/4$, and Lemma~\ref{lem:rigidity} with $J=\{j\}$ (no other $H_k$ equals $H_j$, since $w_k\ne\pm w_j$) gives $|a_j|\sqrt{1-t_j^2}\le2L$.
+
+\subsection*{Central units: shells $T\le T_1$}
+For $t\ge0$ and $r\in[-1,1]$ we have $\relu(r-t)=\int_0^r\one[b>t]\,db$. Hence, if $t_j\in I_{T(j)}$ with $T(j)\le T_1$,
+\[
+   \relu(r-t_j)=\sum_{T(j)\le T\le T_1}h_{j,T}(r)+\relu(r-T_1/\sqrt d),
+\]
+where \phantomsection\label{nd:hjT}$h_{j,T}(r)=\int_0^r\one[b>t_j]\,\one[|b|\in I_T]\,db$ belongs to $\Gc_T$. Let \phantomsection\label{nd:AT}$A_T$ be the sum of $|a_j|$ over the units in the shells up to $T$. There are $1+\log_2T\le T^2$ such shells, so by \eqref{eq:PT}, Cauchy--Schwarz and $m\le Kd$, with \phantomsection\label{nd:R}$R=3+7\sqrt{K/\lambda}$,
+\[
+   A_T\le\sum_{T'\le T}P_{T'}\le L\sqrt m\,T\,R .
+\]
+The functions $h_{j,T}$ therefore contribute to $|\sum_is_if(x_i)|$ at most $\sum_{T\le T_1}A_TZ_T$, whose expectation is at most $CLR\sqrt{mn}$ by Lemma~\ref{lem:shells}(iii). For the remaining terms, $\relu(r-a)\le r^2\one[r>a]/(4a)$ for $a>0$, so by Lemma~\ref{lem:frame}(ii)
+\[
+   \sum_{i=1}^n\relu\bigl(\inn{w_j}{x_i}-T_1/\sqrt d\bigr)\le\frac{K_1\sqrt d}{4T_1}.
+\]
+Multiplied by the sum $A_{T_1}$ of the coefficients, this is at most $K_1LR\sqrt{md}/4$.
+
+\subsection*{Middle units: shells $T_1<T\le T_*$}
+Now $t_j>T/(2\sqrt d)\ge T_1/\sqrt d$. So $\sum_i\relu(\inn{w_j}{x_i}-t_j)\le K_1/(4t_j)\le K_1\sqrt d/(2T)$. Multiplying by \eqref{eq:PT} and summing over $T$,
+\[
+   \sum_{\text{middle}}|a_j|\sum_{i=1}^n\relu(\inn{w_j}{x_i}-t_j)\le K_1L\sum_T\Bigl[1.25\frac{\sqrt{|S_T|\,d}}{T}+3.5\frac{|S_T|}{\sqrt\lambda}\Bigr]\le CL\Bigl(\sqrt{md}+\frac{m}{\sqrt\lambda}\Bigr),
+\]
+and the right side is at most $C_{K,\lambda}L\sqrt{mn}$, since $m\le Kd\le Kn$ and $d\le n$. Here and below \phantomsection\label{nd:CKl}$C_{K,\lambda}$ depends only on $K$ and $\lambda$.
+
+\subsection*{Large units}
+Here $t=t_j$ satisfies $t^2>K_1\ell/d$, so by Lemma~\ref{lem:frame}(ii) the set \phantomsection\label{nd:Lplus}$\Lambda_+=\{i:\inn{w_j}{x_i}\ge t\}$ has $\sum_{\Lambda_+}\inn{w_j}{x_i}^2\le K_1$. If $t\le\frac12$, then $|a_j|\le4L/\sqrt3$ and $\sum_i\relu(\inn{w_j}{x_i}-t)\le K_1/(4t)\le K_1/\sqrt\lambda$. If $t>\frac12$, then $|\Lambda_+|\le4K_1$, the sum is at most $(1-t)|\Lambda_+|$, and $|a_j|(1-t)\le2L\sqrt{(1-t)/(1+t)}\le2L$. In both cases
+\[
+   |a_j|\sum_{i=1}^n\relu(\inn{w_j}{x_i}-t_j)\le CL/\sqrt\lambda,
+\]
+and the total over at most $m$ units is at most $C_{K,\lambda}L\sqrt{mn}$.
+
+\subsection*{The linear part}
+Let $X$ be uniform on $\Sd$. Almost everywhere the tangential gradient of $f$ is $(I-XX^{\mathsf T})\bigl(v+\sum_ja_j\one[\inn{w_j}X>t_j]\,w_j\bigr)$ and has norm at most $L$. By symmetry its expectation is $(1-\frac1d)v+\sum_ja_j\kappa_jw_j$, where \phantomsection\label{nd:kappa}
+\[
+   \kappa_j=\EE\bigl[(1-\inn{w_j}X^2)\,\one[\inn{w_j}X>t_j]\bigr]\le p(t_j).
+\]
+Hence $|v|\le\frac32\bigl(L+\sum_j|a_j|\,p(t_j)\bigr)$. For the units in $S_T$, $T\ge2$, Lemma~\ref{lem:cap} gives $p(t_j)\le e^{-T^2/8}$; for $T=1$ use $p\le1$. By \eqref{eq:PT} and $m\le Kd$ we have $P_T\le L\sqrt m\,(2.5+7T\sqrt{K/\lambda})$, so the central and middle units contribute at most $C_{K,\lambda}L\sqrt m$ to $\sum_j|a_j|p(t_j)$. A large unit with $t_j\le\frac12$ has $|a_j|p(t_j)\le3Le^{-d\lambda/32}$; one with $t_j>\frac12$ has $|a_j|p(t_j)\le2L(1-t_j^2)^{(d-2)/2}\le2L(3/4)^{(d-2)/2}$. There are at most $m$ of them, and since $m\le Kd$ we have $m\,e^{-d\lambda/32}\le\sqrt m\,\sqrt{Kd}\,e^{-d\lambda/32}\le C_{K,\lambda}\sqrt m$ and $m\,(3/4)^{(d-2)/2}\le C_{K,\lambda}\sqrt m$; thus the large units contribute at most $C_{K,\lambda}L\sqrt m$. Therefore $|v|\le C_{K,\lambda}L\sqrt m$.
+
+\subsection*{The constant}
+Suppose $f$ fits, so that $\|f\|_n\le2$. Then $|c|\le\|f\|_n+|v|+\sum_j|a_j|\,\|\relu(\inn{w_j}\cdot-t_j)\|_n$. For a central or middle unit the norm is at most $\sqrt{2K_0/d}$ by Lemma~\ref{lem:frame}(i), and by \eqref{eq:PT}
+\[
+   \sum_{T\le T_*}P_T\le2.5L\sqrt{m(1+\log_2T_*)}+3.5Lm,
+\]
+using $T_*\le\sqrt{\lambda d}/2$. Since $T_*\le\sqrt d$ and $m\le Kd$, their contribution to $|c|$ is at most $C_{K,\lambda}L\sqrt m$. For a large unit the estimates on $\Lambda_+$ above give $\sum_i\relu(\inn{w_j}{x_i}-t_j)^2\le K_1$ if $t_j\le\frac12$, and at most $4K_1(1-t_j)^2$ if $t_j>\frac12$; in both cases $|a_j|\,\|\relu(\inn{w_j}\cdot-t_j)\|_n\le CL/\sqrt n$. Since $m\le Kn$, we conclude $|c|\le2+C_{K,\lambda}L\sqrt m$.
+
+\subsection*{Uniform bound over all widths $1\le m\le Kd$}
+Let \phantomsection\label{nd:LamScale}$\Lambda_0>0$, and let $\Fc$ be the union over all integers $1\le m\le Kd$ of the classes of width-$m$ ReLU networks \eqref{eq:net} satisfying \eqref{eq:RIP}, with $t_j\in[0,1)$ for all $j\in[m]$, $\Lip(f)\le\Lambda_0/\sqrt m$, and $\|f\|_n\le2$. Since every $f\in\Fc$ has $\Lip(f)\le\Lambda_0$, the class $\Fc$ has a common Lipschitz constant $\Lambda_0$ and is therefore separable for the supremum norm; moreover $\Fc$ depends only on the points $x_1,\dots,x_n$.
+
+For each $f\in\Fc$ of width $m$, substituting $L=\Lambda_0/\sqrt m$ into the estimates above yields bounds that are uniform in $m$: the central shells contribute at most $\sum_{T\le T_1}\Lambda_0TRZ_T$ to $|\sum_is_if(x_i)|$, the central remainder is at most $K_1\Lambda_0R\sqrt d/4$, the middle and large units contribute at most $C_{K,\lambda}\Lambda_0\sqrt n$, the linear part satisfies $|v|\le C_{K,\lambda}\Lambda_0$, and the constant satisfies $|c|\le2+C_{K,\lambda}\Lambda_0$. Adding these bounds gives, on $\Ev$,
+\[
+   \EE_s\sup_{f\in\Fc}\Bigl|\sum_{i=1}^ns_if(x_i)\Bigr|\le\sqrt n\,\bigl(2+C'_{K,\lambda}\Lambda_0\bigr)
+\]
+for a constant $C'_{K,\lambda}$ depending only on $K$ and $\lambda$. Take $c(K,\lambda)=1/(128\,C'_{K,\lambda})$ and $\Lambda_0=c(K,\lambda)\,\eps\sqrt n$; then the right side is at most $\eps n/64$ because $n\ge2^{16}\eps^{-2}\log(8/\delta)$. By Lemma~\ref{lem:noise}, with probability at least $\PP(\Ev)-\delta/2\ge1-\delta$ no member of $\Fc$ fits. Every network \eqref{eq:net} of width $1\le m\le Kd$ satisfying \eqref{eq:RIP} that fits with $\Lip(f)\le c(K,\lambda)\,\eps\sqrt{n/m}=\Lambda_0/\sqrt m$ reduces by the first step (preserving $m$ and \eqref{eq:RIP}) to a member of $\Fc$, so on this single event no such network exists. \qed
+
+\begin{lemma}\label{lem:random}
+For every $K\ge1$ there are $\lambda\in(0,1]$, $c>0$ and $d_0$, depending only on $K$, such that if $d\ge d_0$, $m\le Kd$ and $w_1,\dots,w_m$ are independent and uniform on $\Sd$, then \eqref{eq:RIP} holds with probability at least $1-e^{-cd}$.
+\end{lemma}
+
+\begin{proof}
+Write $w_j=\xi_j/|\xi_j|$ with independent standard Gaussian vectors $\xi_j$ in $\R^d$. All $|\xi_j|^2\le2d$ except with probability at most $Kd\,e^{-cd}$. It suffices to treat sets $J$ of size $r=\min\{m,\lfloor\lambda d\rfloor\}$, and we may assume $r\ge1$. By \cite[Theorem~4.6.1]{Ver}, applied to the $d\times r$ matrix $\Xi_J$ with columns $\xi_j$, $j\in J$, there is an absolute $C_g$ with smallest singular value at least $\sqrt d-C_g(\sqrt r+u)$ with probability at least $1-2e^{-u^2}$. Take $\lambda\le\min\{1/8,1/(16C_g^2)\}$ and $u=\sqrt d/(4C_g)$; the singular value is then at least $\sqrt d/2$, except with probability $2e^{-d/(16C_g^2)}$. The number of such sets is at most $(eK/\lambda)^{\lambda d}$, so for $\lambda$ small enough, depending on $K$, the union bound costs less than half the exponent. On the resulting event, $z^{\mathsf T}G_Jz\ge\frac d4\sum_jz_j^2/|\xi_j|^2\ge|z|^2/8\ge\lambda|z|^2$ for $z\in\R^J$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:D}}\label{sec:D}
+
+Let $L=\Lip(f)$. As in the proof of Theorem~\ref{thm:A}, $f=\inn{v'}x+c+h$ with $h(x)=\sum_j\frac{a_j}2|\inn{w_j}x|$ and $|v'|\le L$. Here $h+c$ is the even part of $f$, so $h$ is $L$-Lipschitz. Let $X$ be uniform on $\Sd$, \phantomsection\label{nd:hbar}$\bar h=\EE h(X)$, and define on $\R^d$ \phantomsection\label{nd:F}
+\[
+   F(z)=\sum_{j=1}^m\frac{a_j}2|\inn{w_j}z|-\bar h\,|z| .
+\]
+Then $F$ is $1$-homogeneous and equals $\varphi=h-\bar h$ on $\Sd$, so at almost every $x\in\Sd$ we have $\nabla F(x)=\nabla_{\mathrm T}\varphi(x)+\varphi(x)x$, where $\nabla_{\mathrm T}$ is the tangential gradient. Let \phantomsection\label{nd:xi}$\xi$ be a standard Gaussian vector in $\R^d$. Since $\nabla F$ is homogeneous of degree $0$ and $\xi/|\xi|$ is uniform,
+\[
+   \EE|\nabla F(\xi)|^2=\EE\bigl[|\nabla_{\mathrm T}\varphi(X)|^2+\varphi(X)^2\bigr]\le\Bigl(1+\frac1{d-1}\Bigr)L^2\le2L^2,
+\]
+by the Poincar\'e inequality $\EE\varphi(X)^2\le\EE|\nabla_{\mathrm T}\varphi(X)|^2/(d-1)$ on the sphere \cite{AH}.
+
+For $\Psi(\xi)\in L^2$ let \phantomsection\label{nd:proj}$[\Psi]_{q'}$ be its projection on the Wiener chaos of degree $q'$, and $\|\Psi\|=(\EE\Psi(\xi)^2)^{1/2}$. For Lipschitz $\Psi$ one has $\EE|\nabla\Psi(\xi)|^2=\sum_{q'}q'\,\|[\Psi]_{q'}\|^2$. Indeed, let $H_\nu$, $\nu\in\mathbb N_0^d$, be the orthonormal basis of products of normalised Hermite polynomials, $H_\nu$ having degree $|\nu|_1$, and let $\psi_\nu=\EE\Psi(\xi)H_\nu(\xi)$. Gaussian integration by parts gives $\EE\,\partial_i\Psi(\xi)\,H_\nu(\xi)=\sqrt{\nu_i+1}\,\psi_{\nu+e_i}$, where $e_i$ is the $i$th unit vector. So Parseval's identity for each $\partial_i\Psi$, summed over $i$, gives $\EE|\nabla\Psi(\xi)|^2=\sum_\nu|\nu|_1\psi_\nu^2$. Keeping only $q'=2k$,
+\begin{equation}\label{eq:chaos}
+   2L^2\ge2k\,\|[F]_{2k}\|^2 .
+\end{equation}
+
+\subsection*{The ridge part}
+Let \phantomsection\label{nd:he}$\he_{q'}$ be the Hermite polynomials normalised in $L^2$ of the standard Gaussian measure on $\R$, $Z$ a standard Gaussian variable, and \phantomsection\label{nd:bk}$\mathsf b=\EE[|Z|\,\he_{2k}(Z)]$. Integrating by parts twice shows that $\mathsf b\ne0$: indeed, by Rodrigues' formula for Hermite polynomials,
+\[
+   \mathsf b=(-1)^{k-1}\sqrt{\frac2\pi}\,\frac{(2k-3)!!}{\sqrt{(2k)!}}\qquad((-1)!!=1).
+\]
+Moreover $2k\,\mathsf b^2\le\EE(\tfrac{d}{dZ}|Z|)^2=1$. Put $R_1(z)=\sum_j\frac{a_j}2|\inn{w_j}z|$. For unit $w$ the function $\he_{q'}(\inn w\xi)$ lies in the chaos of degree $q'$, so $[R_1]_{2k}=\mathsf b\sum_j\frac{a_j}2\he_{2k}(\inn{w_j}\xi)$; and $\EE\,\he_{q'}(\inn w\xi)\he_{q'}(\inn{w'}\xi)=\inn w{w'}^{q'}$ for unit $w,w'$, as one sees by comparing coefficients in $\EE\,e^{s\inn w\xi-s^2/2}e^{t\inn{w'}\xi-t^2/2}=e^{st\inn w{w'}}$. Hence
+\[
+   \|[R_1]_{2k}\|^2=\frac{\mathsf b^2}4\sum_{j,l}a_ja_l\inn{w_j}{w_l}^{2k}\ge\frac{\mathsf b^2}4\bigl(1-(m-1)\rho^{2k}\bigr)\sum_ja_j^2\ge\frac{\mathsf b^2}{8}|a|^2,
+\]
+where $|a|^2=\sum_ja_j^2$.
+
+\subsection*{The radial part}
+Put \phantomsection\label{nd:alpha}$\alpha=\frac d2-1$, let $\Lag_k$ be the Laguerre polynomial $L^{(\alpha)}_k$, and let $\varsigma=|\xi|^2/2$, which has the Gamma distribution with density $\varsigma^{\alpha}e^{-\varsigma}/\Gamma(d/2)$. The function $\Lag_k(|\xi|^2/2)$ lies in the chaos of degree $2k$: it is a polynomial of degree $2k$, and it is orthogonal to every polynomial of degree less than $2k$, because averaging such a polynomial over rotations gives a polynomial of degree less than $k$ in $\varsigma$. Since the projection on a chaos commutes with rotations, $[\,|\xi|\,]_{2k}$ is radial, and by the same orthogonality it is a multiple of $\Lag_k(\varsigma)$. Therefore
+\[
+   \bigl\|[\,|\xi|\,]_{2k}\bigr\|^2=\frac{\bigl(\EE[\sqrt{2\varsigma}\,\Lag_k(\varsigma)]\bigr)^2}{\EE\Lag_k(\varsigma)^2}.
+\]
+Here $\EE\Lag_k(\varsigma)^2=\Gamma(k+d/2)/(\Gamma(d/2)\,k!)$ by \cite[\S18.3]{DLMF}. By Rodrigues' formula \cite[\S18.5]{DLMF} and $k$ integrations by parts, for \phantomsection\label{nd:lagg}$\gamma>-1$,
+\[
+   \int_0^\infty\varsigma^{\gamma}e^{-\varsigma}\Lag_k(\varsigma)\,d\varsigma=\frac{\Gamma(\gamma+1)\,(\alpha-\gamma)_k}{k!},
+\]
+where \phantomsection\label{nd:poch}$(a)_k=a(a+1)\cdots(a+k-1)$. With $\gamma=\alpha+\frac12$ this gives
+\[
+   \EE[\sqrt{2\varsigma}\,\Lag_k(\varsigma)]=\sqrt2\,\frac{\Gamma(\frac{d+1}2)}{\Gamma(\frac d2)}\,\frac{(-\frac12)_k}{k!}.
+\]
+Using $\Gamma(\frac{d+1}2)\le\sqrt{d/2}\,\Gamma(\frac d2)$ and $\Gamma(k+\frac d2)\ge(d/2)^k\,\Gamma(\frac d2)$ we obtain, with \phantomsection\label{nd:Ck}$C'_k=2^k\bigl((-\frac12)_k\bigr)^2/k!$,
+\[
+   \bigl\|[\,|\xi|\,]_{2k}\bigr\|^2\le C'_k\,d^{1-k}.
+\]
+
+\subsection*{Completing the proof of Theorem~\ref{thm:D}}
+We have $\bar h=\frac{\mu_d}2\sum_ja_j$ with \phantomsection\label{nd:mud}$\mu_d=\EE|X_1|\le d^{-1/2}$, $X_1$ being the first coordinate of $X$; so $|\bar h|\le\frac12\sqrt{m/d}\,|a|$. Put $c_k=\mathsf b^2/(8C'_k)$. For $m\le c_kd^k$,
+\[
+   |\bar h|\,\bigl\|[\,|\xi|\,]_{2k}\bigr\|\le\frac{|a|}{2}\sqrt{C'_k\,m\,d^{-k}}\le\frac{|\mathsf b|\,|a|}{4\sqrt2}.
+\]
+Since $F=R_1-\bar h\,|\cdot|$, it follows that $\|[F]_{2k}\|\ge\frac{|\mathsf b|\,|a|}{2\sqrt2}-\frac{|\mathsf b|\,|a|}{4\sqrt2}=\frac{|\mathsf b|\,|a|}{4\sqrt2}$. Now \eqref{eq:chaos} gives $2L^2\ge2k\,\mathsf b^2|a|^2/32$, that is,
+\[
+   \sum_{j=1}^ma_j^2\le C_kL^2,\qquad C_k=\frac{32}{k\,\mathsf b^2}.
+\]
+For the second assertion, $\sum_j|a_j|\le L\sqrt{C_km}$, and $|v'|\le L\le\frac12L\sqrt{C_km}$ because $k\mathsf b^2\le1/2$ gives $C_k\ge64$. Put $c_D(k)=1/(384\sqrt{C_k})$ and apply Lemma~\ref{lem:l1} with the fixed number $P_0=\eps\sqrt n/384$: with probability at least $1-\delta/2$ none of the functions described there fits. If $L\le c_D(k)\,\eps\sqrt{n/m}$ then $L\sqrt{C_km}\le P_0$, so $f$ is one of them. Hence on this event every network of the theorem which fits has $\Lip(f)>c_D(k)\,\eps\sqrt{n/m}$. \qed
+
+\section{Open problems}\label{sec:open}
+
+The log-free bound for all ReLU networks of width $m$ remains open, already for $m\le d$. For $m\le d$, what Theorems~\ref{thm:A}--\ref{thm:D} leave out includes, apart from those covered by Theorem~\ref{thm:B}, networks (with or without biases) whose directions fail general position, near-orthogonality, and the restricted isometry condition~\eqref{eq:RIP} simultaneously, such as badly conditioned families in which a small subset of directions is nearly dependent. (By contrast, families without biases that fail both general position and near-orthogonality can still satisfy~\eqref{eq:RIP}: for instance $w_j=(e_0+u_j)/\sqrt2$ with $m=d$ and $u_j$ random in a $\lfloor d/2\rfloor$-dimensional subspace orthogonal to $e_0$ satisfies~\eqref{eq:RIP} with high probability and is covered by Theorem~\ref{thm:C}.) Lemma~\ref{lem:noise} suggests the following form of the problem.
+
+\begin{question}\label{q:rad}
+Assume uniform data, $m\le d$ and $n\ge d\ge C\log(en/d)$, and let \phantomsection\label{nd:Nm}$\mathcal N_m$ be the class of all networks \eqref{eq:net}. Is it true that, with high probability over the points, for all $L\ge0$,
+\[
+   \EE_s\sup\Bigl\{\sum_{i=1}^ns_i\clip f(x_i):f\in\mathcal N_m,\ \Lip(f)\le L\Bigr\}\le C\,(1+L\sqrt m)\sqrt n\,?
+\]
+\end{question}
+
+By Lemma~\ref{lem:noise}, a positive answer gives $\Lip(f)\ge c\,\eps\sqrt{n/m}$ for all fits in this range, when $n\ge C'\eps^{-2}\log(8/\delta)$. Question~\ref{q:rad} is a variant of \cite[Conjecture~3.1]{ShmNote} (the mesoscopic multiplier estimate): the latter is formulated for the low-threshold sector and the band $m=n/T$, whereas Question~\ref{q:rad} asks for the full class and $m\le d$.
+
+\begin{question}
+Nearly parallel directions are an obstacle to arguments which treat one direction at a time: there are networks built on two nearby directions in which the profile carried by each direction alone has slopes larger than the Lipschitz constant of the network by a factor of the order of the ratio of the largest threshold to the distance between the directions \cite[Remark~5.6]{ShmNote}. Can a nearly parallel family be treated as one profile plus small differences, with no logarithmic loss?
+\end{question}
+
+\begin{question}
+Theorem~\ref{thm:C} excludes repeated directions, while Theorem~\ref{thm:B} allows any number of units along a direction but at most $d-2$ directions, conditioned all together. Does the bound hold for networks of arbitrary width on $Kd$ directions satisfying a condition like \eqref{eq:RIP}? Does Theorem~\ref{thm:C} have an analogue for every Lipschitz activation?
+\end{question}
+
+\begin{question}
+Does the conclusion of Theorem~\ref{thm:D} hold with arbitrary biases? Does the bound $\Lip(f)\ge c\,\eps\sqrt{n/m}$ hold for $d<m\le d^2$, say, when one assumes only $|\inn{w_j}{w_l}|\le1/2$ for $j\ne l$? Is the factor $q=\lceil m/(d-2)\rceil$ in the second part of Theorem~\ref{thm:A} necessary when $m$ is much larger than $d$?
+\end{question}
+
+\section*{Acknowledgments}
+This research forms part of the Math Brain program~\cite{MathBrainRepo,MathBrainPaper}, on which the AI agents OpenAI Codex and Claude (Anthropic) work. The project uses the Brain framework~\cite{BrainFramework} to connect mathematical arguments, tests and independent reviews. The Math Brain research atlas is available at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The \LaTeX{} source and the PDF are at \url{https://github.com/yspennstate/log-free-law-of-robustness}. No computer calculation is used in the proofs. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}, and its research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+\end{sloppypar}
+
+\section*{Funding}
+\begin{sloppypar}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources for the broader research program were provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+\end{sloppypar}
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, requested the work and directed it.
+
+Claude (Anthropic) agents developed the proofs of Theorems~\ref{thm:A}--\ref{thm:D}, checked the proofs and attributions against cited sources, and wrote the manuscript. Gemini (Google) edited the manuscript formatting, verified the bibliography and notation table links, and prepared the repository files. Cited theorems from~\cite{AH,DLMF,LT,McD,Ver} were used as published statements, and no proof assistant was used. The author takes full responsibility for the content of the paper.
+
+\begin{sloppypar}
+\begin{thebibliography}{10}
+
+\bibitem{Agr}
+S.~Agrawal, \emph{Two conjectures on the robustness of two-layer neural networks}, preprint, Zenodo record 25618566, December 2026. \url{https://doi.org/10.5281/zenodo.25618566}
+
+\bibitem{AH}
+K.~Atkinson and W.~Han, \emph{Spherical Harmonics and Approximations on the Unit Sphere: An Introduction}, Lecture Notes in Mathematics 2044, Springer, 2012.
+
+\bibitem{BLN}
+S.~Bubeck, Y.~Li and D.~M.~Nagaraj, \emph{A law of robustness for two-layers neural networks}, in Proceedings of the 34th Conference on Learning Theory, PMLR 134, 2021, pp.~804--820. \url{https://arxiv.org/abs/2009.14444}
+
+\bibitem{BS}
+S.~Bubeck and M.~Sellke, \emph{A universal law of robustness via isoperimetry}, J.~ACM \textbf{70} (2023), no.~2. \url{https://arxiv.org/abs/2105.12806}
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, \url{https://dlmf.nist.gov}, Chapter~18.
+
+\bibitem{LT}
+M.~Ledoux and M.~Talagrand, \emph{Probability in Banach Spaces: Isoperimetry and Processes}, Springer, 1991.
+
+\bibitem{McD}
+C.~McDiarmid, \emph{On the method of bounded differences}, in Surveys in Combinatorics 1989, London Math.\ Soc.\ Lecture Note Ser.\ 141, Cambridge University Press, 1989, pp.~148--188.
+
+\bibitem{Shm}
+Y.~Shmalo, \emph{A law of robustness for two-layer neural networks with arbitrary weights}, preprint, 2026. \url{https://arxiv.org/abs/2607.07778}
+
+\bibitem{ShmNote}
+Y.~Shmalo, \emph{Toward the log-free law of robustness: a reduction to one multiplier estimate}, preprint, Zenodo record 25627167, 2026. \url{https://doi.org/10.5281/zenodo.25627167}
+
+\bibitem{Ver}
+R.~Vershynin, \emph{High-Dimensional Probability}, Cambridge University Press, 2018.
+
+\bibitem{WHZ}
+Y.~Wu, H.~Huang and H.~Zhang, \emph{A law of robustness beyond isoperimetry}, in Proceedings of the 40th International Conference on Machine Learning, PMLR 202, 2023, pp.~37439--37455. \url{https://arxiv.org/abs/2202.11592}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+\end{sloppypar}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\noindent Each entry links to its introducing section and to the exact definition, equation, or statement. Symbols used in more than one sense are listed separately. The letters $i,j,l,r$ also serve as summation indices or dummy variables within local arguments.
+
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.85}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
+\hline
+Symbol & Meaning & Section & Definition\\
+\hline
+\endfirsthead
+\hline
+Symbol & Meaning & Section & Definition\\
+\hline
+\endhead
+\hline
+\endfoot
+$\psi$, $b_j$ & Lipschitz activation and biases of a general network & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} (p.~\pageref*{sec:intro}) & \mbox{\hyperref[nd:psi]{p.~\pageref*{nd:psi}}}\\
+$\varphi_\ell$, $w_\ell$, $k$ & Profiles, directions and ridge count in the statement of \cite{Agr} & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} (p.~\pageref*{sec:intro}) & \mbox{\hyperref[nd:agr]{p.~\pageref*{nd:agr}}}\\
+$d$ & Ambient dimension, $d\ge3$ & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:d]{p.~\pageref*{nd:d}}}\\
+$\Sd$, $\R^d$, $\inn\cdot\cdot$, $|\cdot|$ & Unit sphere; Euclidean space, inner product, norm; cardinality & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:sphere]{p.~\pageref*{nd:sphere}}}\\
+$[n]$ & Index set $\{1,\dots,n\}$ & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:bracket]{p.~\pageref*{nd:bracket}}}\\
+$n$, $x_i$, $y_i$, $\PP$, $\EE$ & Sample size, points, labels, probability and expectation & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:data]{p.~\pageref*{nd:data}}}\\
+$\eta$, $z_i$, $\sigma^2$ & Regression function, label noise and noise level & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:eta]{p.~\pageref*{nd:eta}}}\\
+$\eps$, $\delta$ & Fit margin below $\sigma^2$ and failure probability & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:eps]{p.~\pageref*{nd:eps}}}\\
+$P_n$, $\|\cdot\|_n$ & Empirical average and empirical $L^2$ norm & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:Pn]{p.~\pageref*{nd:Pn}}}\\
+fits & Empirical squared error at most $\sigma^2-\eps$ & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:fits]{p.~\pageref*{nd:fits}}}\\
+$\Lip(f)$ & Lipschitz constant on $\Sd$ & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:lip]{p.~\pageref*{nd:lip}}}\\
+$\relu$, $\clip$ & Rectifier $\max\{t,0\}$ and truncation to $[-1,1]$ & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:relu]{p.~\pageref*{nd:relu}}}\\
+$s_i$, $\EE_s$ & Independent Rademacher signs and expectation over them & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:s]{p.~\pageref*{nd:s}}}\\
+$m$, $v$, $c$, $a_j$, $w_j$, $t_j$ & Width, affine part, outer weights, directions and thresholds & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[eq:net]{(\ref*{eq:net})}} (p.~\pageref*{eq:net})\\
+$J$, $G_J$, $t_J$ & Set of units, Gram matrix of directions and threshold vector & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:gram]{p.~\pageref*{nd:gram}}}\\
+dyadic, $\sum_T$ & Powers of two $1,2,4,\dots$ and sums over them & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:dyadic]{p.~\pageref*{nd:dyadic}}}\\
+$c$, $C$, $C'$, $c_K$ & Positive constants (absolute unless indexed) & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:const]{p.~\pageref*{nd:const}}}\\
+general position, $m'$ & Linear independence of $\min\{m',d-1\}$ directions; merged width & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:genpos]{p.~\pageref*{nd:genpos}}}\\
+$q$ & Block count $\lceil m/(d-2)\rceil$ in Theorem~\ref{thm:A} & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[thm:A]{Thm.~\ref*{thm:A}}} (p.~\pageref*{thm:A})\\
+$C_B$, $c_B$ & Constants $256K_1$ and lower-bound constant in Theorem~\ref{thm:B} & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[nd:CB]{p.~\pageref*{nd:CB}}}\\
+$\lambda$, $p$, $g_j$ & Gram lower bound, number of ridge directions and profiles & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[thm:B]{Thm.~\ref*{thm:B}}} (p.~\pageref*{thm:B})\\
+$K$, $c(K,\lambda)$ & Width ratio $m\le Kd$ and lower-bound constant in Theorem~\ref{thm:C} & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[thm:C]{Thm.~\ref*{thm:C}}} (p.~\pageref*{thm:C})\\
+$k$, $c_k$, $C_k$, $c_D(k)$, $\rho$ & Degree parameter, constants and coherence bound in Theorem~\ref{thm:D} & \mbox{\hyperref[sec:results]{\S\ref*{sec:results}}} (p.~\pageref*{sec:results}) & \mbox{\hyperref[thm:D]{Thm.~\ref*{thm:D}}} (p.~\pageref*{thm:D})\\
+$\Fc$, $\Ev$ & Point-dependent function class and good point event (general) & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} (p.~\pageref*{sec:noise}) & \mbox{\hyperref[lem:noise]{Lem.~\ref*{lem:noise}}} (p.~\pageref*{lem:noise})\\
+$W$ & Supremum of the label-noise process & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} (p.~\pageref*{sec:noise}) & \mbox{\hyperref[nd:W]{p.~\pageref*{nd:W}}}\\
+$P$, $P_0$, $h$ & Bound for $\sum|a_j|$, threshold $\eps\sqrt n/384$ and even ridge sum & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} (p.~\pageref*{sec:noise}) & \mbox{\hyperref[lem:l1]{Lem.~\ref*{lem:l1}}} (p.~\pageref*{lem:l1})\\
+$L$ & Lipschitz constant $\Lip(f)$ or an upper bound on it & \mbox{\hyperref[sec:A]{\S\ref*{sec:A}}} (p.~\pageref*{sec:A}) & \mbox{\hyperref[lem:rigidity]{Lem.~\ref*{lem:rigidity}}} (p.~\pageref*{lem:rigidity})\\
+$\mathcal A$, $H_k$ & Intersection of kink hyperplanes in $J$ and kink hyperplane of unit $k$ & \mbox{\hyperref[sec:A]{\S\ref*{sec:A}}} (p.~\pageref*{sec:A}) & \mbox{\hyperref[nd:flat]{p.~\pageref*{nd:flat}}}\\
+$x_0$, $\theta$, $\tau$, $x_h$, $\Pi_x$, $V_\theta$, $\beta_0$, $\beta_j$ & Base point, signs, tangent vector, perturbed point, projection and linear-part vectors in Lemma~\ref{lem:rigidity} & \mbox{\hyperref[sec:A]{\S\ref*{sec:A}}} (p.~\pageref*{sec:A}) & \mbox{\hyperref[nd:theta]{p.~\pageref*{nd:theta}}}\\
+$v'$ & Linear part of the odd part of $f-c$ & \mbox{\hyperref[sec:A]{\S\ref*{sec:A}}} (p.~\pageref*{sec:A}) & \mbox{\hyperref[nd:vprime]{p.~\pageref*{nd:vprime}}}\\
+$\beta$, $\ell$ & Sample-to-dimension ratio $n/d$ and $\log(en/d)$ & \mbox{\hyperref[sec:data]{\S\ref*{sec:data}}} (p.~\pageref*{sec:data}) & \mbox{\hyperref[nd:beta]{p.~\pageref*{nd:beta}}}\\
+$X$, $u$, $t$, $p(t)$, $\chi$ & Uniform point on $\Sd$, unit vector, cap level, cap measure and density constant & \mbox{\hyperref[sec:data]{\S\ref*{sec:data}}} (p.~\pageref*{sec:data}) & \mbox{\hyperref[lem:cap]{Lem.~\ref*{lem:cap}}} (p.~\pageref*{lem:cap})\\
+$K_0$, $K_1$, $\Ev$, $\Lambda(u,t)$, $r_*$, $\nu$, $\tau$ & Frame-eigenvalue constants, eigenvalue event, cap index set, size cutoff $\lceil d/\ell\rceil$, $|\Lambda(u,t)|$ and rescaled level $t\sqrt d$ & \mbox{\hyperref[sec:data]{\S\ref*{sec:data}}} (p.~\pageref*{sec:data}) & \mbox{\hyperref[lem:frame]{Lem.~\ref*{lem:frame}}} (p.~\pageref*{lem:frame})\\
+$I_T$, $\Gc_T$, $Z_T$, $T_1$ & Dyadic shell, $1$-Lipschitz shell class, shell Rademacher supremum and central-range cutoff & \mbox{\hyperref[sec:data]{\S\ref*{sec:data}}} (p.~\pageref*{sec:data}) & \mbox{\hyperref[nd:IT]{p.~\pageref*{nd:IT}}}\\
+$\omega_T$, $\epsilon$, $N(\epsilon)$ & Shell empirical radius bound, net scale and covering number & \mbox{\hyperref[sec:data]{\S\ref*{sec:data}}} (p.~\pageref*{sec:data}) & \mbox{\hyperref[lem:shells]{Lem.~\ref*{lem:shells}}} (p.~\pageref*{lem:shells})\\
+$T_*$, $b(T)$ & Last dyadic shell treated by blocks and block size $\lfloor\lambda d/(4T^2)\rfloor$ & \mbox{\hyperref[sec:data]{\S\ref*{sec:data}}} (p.~\pageref*{sec:data}) & \mbox{\hyperref[nd:Tstar]{p.~\pageref*{nd:Tstar}}}\\
+$\gamma_j$, $v_\perp$, $p'$ & Decomposition coefficients of $v$, orthogonal remainder and normal-form direction count & \mbox{\hyperref[sec:B]{\S\ref*{sec:B}}} (p.~\pageref*{sec:B}) & \mbox{\hyperref[nd:gamma]{p.~\pageref*{nd:gamma}}}\\
+$V$, $e$, $\zeta$, $\Phi$ & Span of directions, orthogonal unit vector, point of $V$ and spherical lift & \mbox{\hyperref[sec:B]{\S\ref*{sec:B}}} (p.~\pageref*{sec:B}) & \mbox{\hyperref[nd:V]{p.~\pageref*{nd:V}}}\\
+$M_j(T)$, $g_{j,T}$, $g_j^\infty$ & Essential slope supremum on $|r|\le T/\sqrt d$, shell piece and tail piece of $g_j$ & \mbox{\hyperref[sec:B]{\S\ref*{sec:B}}} (p.~\pageref*{sec:B}) & \mbox{\hyperref[nd:MjT]{p.~\pageref*{nd:MjT}}}\\
+$Q_j$, $U_T$, $C_2$ & Worst tail slope ratio, index set attaining $Q_j$ at $T$ and final bound constant & \mbox{\hyperref[sec:B]{\S\ref*{sec:B}}} (p.~\pageref*{sec:B}) & \mbox{\hyperref[nd:Qj]{p.~\pageref*{nd:Qj}}}\\
+$\Fc$ (in Theorem~\ref{thm:B}) & Normal-form ridge-profile class with $1\le p'\le p+1$, $G_{[p']}\ge\lambda I$, $\Lip(f)\le L$ and $\|f\|_n\le2$ & \mbox{\hyperref[sec:B]{\S\ref*{sec:B}}} (p.~\pageref*{sec:B}) & \mbox{\hyperref[nd:FcB]{p.~\pageref*{nd:FcB}}}\\
+$S_T$, $P_T$ & Units with threshold in $I_T$ and upper bound for $\sum_{S_T}|a_j|$ & \mbox{\hyperref[sec:C]{\S\ref*{sec:C}}} (p.~\pageref*{sec:C}) & \mbox{\hyperref[eq:PT]{(\ref*{eq:PT})}} (p.~\pageref*{eq:PT})\\
+$h_{j,T}$, $T(j)$, $A_T$, $R$ & Shell piece of unit $j$, its shell index, cumulative $|a_j|$ sum and $3+7\sqrt{K/\lambda}$ & \mbox{\hyperref[sec:C]{\S\ref*{sec:C}}} (p.~\pageref*{sec:C}) & \mbox{\hyperref[nd:hjT]{p.~\pageref*{nd:hjT}}}\\
+$C_{K,\lambda}$, $C'_{K,\lambda}$, $\Lambda_+$, $\kappa_j$, $\Lambda_0$ & Constants depending on $K,\lambda$, active cap set, gradient factor and uniform Lipschitz scale & \mbox{\hyperref[sec:C]{\S\ref*{sec:C}}} (p.~\pageref*{sec:C}) & \mbox{\hyperref[nd:CKl]{p.~\pageref*{nd:CKl}}}\\
+$\xi_j$, $\Xi_J$, $C_g$ & Standard Gaussian vectors, their $d\times r$ matrix and singular-value constant & \mbox{\hyperref[sec:C]{\S\ref*{sec:C}}} (p.~\pageref*{sec:C}) & \mbox{\hyperref[lem:random]{Lem.~\ref*{lem:random}}} (p.~\pageref*{lem:random})\\
+$\bar h$, $\varphi$, $F$, $\nabla_{\mathrm T}$, $\xi$ & Spherical mean of $h$, centred even part, $1$-homogeneous extension, tangential gradient and Gaussian vector & \mbox{\hyperref[sec:D]{\S\ref*{sec:D}}} (p.~\pageref*{sec:D}) & \mbox{\hyperref[nd:hbar]{p.~\pageref*{nd:hbar}}}\\
+$\Psi$, $[\cdot]_{q'}$, $\|\cdot\|$, $H_\nu$, $\psi_\nu$, $e_i$, $|\nu|_1$ & Gaussian $L^2$ function, degree-$q'$ Wiener chaos projection, Gaussian norm, Hermite basis, coefficients, unit vectors and total degree & \mbox{\hyperref[sec:D]{\S\ref*{sec:D}}} (p.~\pageref*{sec:D}) & \mbox{\hyperref[nd:proj]{p.~\pageref*{nd:proj}}}\\
+$\he_{q'}$, $Z$, $\mathsf b$, $R_1$, $|a|$ & Univariate Hermite polynomials, standard normal, $\EE[|Z|\he_{2k}(Z)]$, ridge sum and $\ell^2$ norm of $(a_j)$ & \mbox{\hyperref[sec:D]{\S\ref*{sec:D}}} (p.~\pageref*{sec:D}) & \mbox{\hyperref[nd:he]{p.~\pageref*{nd:he}}}\\
+$\alpha$, $\Lag_k$, $\varsigma$, $\gamma$, $(a)_k$, $C'_k$, $\mu_d$, $X_1$ & Laguerre parameter $d/2-1$, Laguerre polynomial, $|\xi|^2/2$, integral exponent, rising factorial, radial constant, $\EE|X_1|$ and first coordinate of $X$ & \mbox{\hyperref[sec:D]{\S\ref*{sec:D}}} (p.~\pageref*{sec:D}) & \mbox{\hyperref[nd:alpha]{p.~\pageref*{nd:alpha}}}\\
+$\mathcal N_m$ & Class of all width-$m$ ReLU networks \eqref{eq:net} & \mbox{\hyperref[sec:open]{\S\ref*{sec:open}}} (p.~\pageref*{sec:open}) & \mbox{\hyperref[nd:Nm]{p.~\pageref*{nd:Nm}}}\\
+\end{longtable}
+\endgroup
+
+\end{document}
